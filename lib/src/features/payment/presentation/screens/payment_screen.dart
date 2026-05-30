@@ -1,5 +1,5 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:boitex_pos/src/core/auth/auth_provider.dart';
@@ -11,6 +11,7 @@ import 'package:boitex_pos/src/features/payment/models/check.dart';
 import 'package:boitex_pos/src/features/reporting/models/transaction.dart';
 import 'package:boitex_pos/src/features/reporting/providers/transaction_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class PaymentScreen extends ConsumerWidget {
   final int tableId;
@@ -18,14 +19,15 @@ class PaymentScreen extends ConsumerWidget {
 
   void _handlePayment(BuildContext context, WidgetRef ref, Check check, TableModel table) {
     final currentUser = ref.read(authProvider);
+    final l10n = AppLocalizations.of(context);
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Confirm Payment'),
-        content: Text('Charge \$${check.total.toStringAsFixed(2)} for Check #${check.id.substring(check.id.length - 4)}?'),
+        title: Text(l10n.confirmPayment(CurrencyFormatter.format(check.total))),
+        content: Text('${l10n.check} #${check.id.substring(check.id.length - 4)}'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('CANCEL')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel.toUpperCase())),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppTheme.successGreen),
             onPressed: () {
@@ -58,7 +60,7 @@ class PaymentScreen extends ConsumerWidget {
                 context.go('/main');
               }
             },
-            child: const Text('PROCESS PAYMENT'),
+            child: Text(l10n.pay.toUpperCase()),
           ),
         ],
       ),
@@ -67,6 +69,7 @@ class PaymentScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final tables = ref.watch(tableProvider);
     final table = tables.firstWhere((t) => t.id == tableId);
     final checks = ref.watch(paymentProvider)[tableId] ?? [];
@@ -78,11 +81,11 @@ class PaymentScreen extends ConsumerWidget {
         return Scaffold(
           backgroundColor: AppTheme.backgroundLight,
           appBar: AppBar(
-            title: Text('Payment - Table ${table.number}'),
+            title: Text('${l10n.payments} - ${l10n.table} ${table.number}'),
             backgroundColor: Colors.white,
           ),
           body: checks.isEmpty
-              ? const Center(child: Text('All checks paid.'))
+              ? Center(child: Text(l10n.paymentSuccessful))
               : ListView.builder(
                   padding: EdgeInsets.all(isPhone ? 16 : 24),
                   itemCount: checks.length,
@@ -120,6 +123,7 @@ class _CheckCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: EdgeInsets.all(isPhone ? 20 : 32),
       decoration: BoxDecoration(
@@ -134,7 +138,7 @@ class _CheckCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('CHECK #${check.id.substring(check.id.length - 4)}', 
+              Text('${l10n.check.toUpperCase()} #${check.id.substring(check.id.length - 4)}', 
                   style: TextStyle(
                     fontWeight: FontWeight.bold, 
                     letterSpacing: 1, 
@@ -152,7 +156,7 @@ class _CheckCard extends StatelessWidget {
                 Text('${i.quantity}x', style: const TextStyle(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
                 const SizedBox(width: 12),
                 Expanded(child: Text(i.item.name, style: const TextStyle(fontWeight: FontWeight.w500))),
-                Text('\$${i.totalPrice.toStringAsFixed(2)}'),
+                Text(CurrencyFormatter.format(i.totalPrice)),
               ],
             ),
           )),
@@ -162,7 +166,7 @@ class _CheckCard extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('Add Tip:', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
+                Text('${l10n.tip}:', style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
                 const SizedBox(height: 12),
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -188,7 +192,7 @@ class _CheckCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Add Tip:', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
+                Text('${l10n.tip}:', style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
                 Row(
                   children: [0.15, 0.18, 0.20].map((p) {
                     final tipVal = check.subtotal * p;
@@ -210,8 +214,8 @@ class _CheckCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('TOTAL', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              Text('\$${check.total.toStringAsFixed(2)}', 
+              Text(l10n.total.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              Text(CurrencyFormatter.format(check.total),
                   style: TextStyle(
                     fontSize: isPhone ? 28 : 32, 
                     fontWeight: FontWeight.bold, 
@@ -227,7 +231,7 @@ class _CheckCard extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onPay,
               icon: const Icon(Icons.credit_card_rounded),
-              label: const Text('PROCESS SECURE PAYMENT'),
+              label: Text(l10n.pay.toUpperCase()),
               style: FilledButton.styleFrom(backgroundColor: AppTheme.secondaryRed),
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:boitex_pos/src/core/auth/models/user.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class UserEditDialog extends StatefulWidget {
   final User? user;
@@ -38,8 +39,10 @@ class _UserEditDialogState extends State<UserEditDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: Text(widget.user == null ? 'Add User' : 'Edit User'),
+      title: Text(widget.user == null ? l10n.addUser : l10n.editUser),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -48,27 +51,27 @@ class _UserEditDialogState extends State<UserEditDialog> {
             children: [
               TextFormField(
                 controller: _usernameController,
-                decoration: const InputDecoration(labelText: 'Username'),
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                decoration: InputDecoration(labelText: l10n.usernameLabel),
+                validator: (val) => val == null || val.isEmpty ? l10n.fieldRequired : null,
               ),
               TextFormField(
                 controller: _passwordController,
-                decoration: const InputDecoration(labelText: 'Password'),
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                decoration: InputDecoration(labelText: l10n.passwordLabel),
+                validator: (val) => val == null || val.isEmpty ? l10n.fieldRequired : null,
               ),
               TextFormField(
                 controller: _fullNameController,
-                decoration: const InputDecoration(labelText: 'Full Name'),
-                validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+                decoration: InputDecoration(labelText: l10n.fullName),
+                validator: (val) => val == null || val.isEmpty ? l10n.fieldRequired : null,
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<UserRole>(
                 value: _role,
-                decoration: const InputDecoration(labelText: 'Role'),
+                decoration: InputDecoration(labelText: l10n.role),
                 items: UserRole.values
                     .map((r) => DropdownMenuItem(
                           value: r,
-                          child: Text(r.toString().split('.').last.toUpperCase()),
+                          child: Text(_getRoleName(r, l10n)),
                         ))
                     .toList(),
                 onChanged: (val) {
@@ -76,7 +79,7 @@ class _UserEditDialogState extends State<UserEditDialog> {
                 },
               ),
               SwitchListTile(
-                title: const Text('Active'),
+                title: Text(l10n.isActive),
                 value: _isActive,
                 onChanged: (val) => setState(() => _isActive = val),
               ),
@@ -87,7 +90,7 @@ class _UserEditDialogState extends State<UserEditDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         ElevatedButton(
           onPressed: () {
@@ -103,9 +106,15 @@ class _UserEditDialogState extends State<UserEditDialog> {
               Navigator.pop(context, newUser);
             }
           },
-          child: const Text('Save'),
+          child: Text(l10n.save),
         ),
       ],
     );
+  }
+
+  String _getRoleName(UserRole role, AppLocalizations l10n) {
+    if (role == UserRole.admin) return l10n.admin.toUpperCase();
+    if (role == UserRole.waiter) return l10n.waiter.toUpperCase();
+    return '';
   }
 }

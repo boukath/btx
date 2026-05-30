@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +11,7 @@ import 'package:boitex_pos/src/features/order/models/order.dart';
 import 'package:boitex_pos/src/features/order/presentation/widgets/menu_item_card.dart';
 import 'package:boitex_pos/src/core/network/sync_service.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class WaiterOrderScreen extends ConsumerStatefulWidget {
   final int tableId;
@@ -20,14 +22,18 @@ class WaiterOrderScreen extends ConsumerStatefulWidget {
 }
 
 class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
-  String _selectedCategory = 'Appetizers';
+  String? _selectedCategory;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tables = ref.watch(tableProvider);
     final table = tables.firstWhere((t) => t.id == widget.tableId);
     final menuItems = ref.watch(menuProvider);
-    final categories = ['Appetizers', 'Mains', 'Drinks', 'Desserts'];
+    final categories = [l10n.appetizer, l10n.main, l10n.dessert, l10n.drinks];
+    
+    _selectedCategory ??= l10n.appetizer;
+    
     final filteredMenu = menuItems.where((i) => i.category == _selectedCategory).toList();
     final order = ref.watch(orderProvider)[widget.tableId];
 
@@ -36,35 +42,35 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
         final isPhone = constraints.maxWidth < 600;
 
         if (isPhone) {
-          return _buildPhoneLayout(table, categories, filteredMenu, order);
+          return _buildPhoneLayout(table, categories, filteredMenu, order, l10n);
         }
 
-        return _buildTabletLayout(table, categories, filteredMenu, order);
+        return _buildTabletLayout(table, categories, filteredMenu, order, l10n);
       }
     );
   }
 
-  Widget _buildPhoneLayout(table, categories, filteredMenu, order) {
+  Widget _buildPhoneLayout(table, categories, filteredMenu, order, AppLocalizations l10n) {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
-          title: Text('Table ${table.number}'),
+          title: Text('${l10n.table} ${table.number}'),
           backgroundColor: Colors.white,
-          bottom: const TabBar(
+          bottom: TabBar(
             labelColor: AppTheme.primaryBlue,
             unselectedLabelColor: AppTheme.textSecondary,
             indicatorColor: AppTheme.primaryBlue,
             tabs: [
-              Tab(text: 'MENU', icon: Icon(Icons.restaurant_menu_rounded)),
-              Tab(text: 'ORDER', icon: Icon(Icons.receipt_long_rounded)),
+              Tab(text: l10n.menu, icon: const Icon(Icons.restaurant_menu_rounded)),
+              Tab(text: l10n.order, icon: const Icon(Icons.receipt_long_rounded)),
             ],
           ),
           actions: [
             TextButton(
               onPressed: () => _handleFireAll(order),
-              child: const Text('SEND', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
+              child: Text(l10n.all.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
             ),
           ],
         ),
@@ -76,24 +82,24 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
                 Expanded(child: _buildMenuGrid(filteredMenu, isPhone: true, table: table)),
               ],
             ),
-            _buildOrderPreview(order, isPhone: true),
+            _buildOrderPreview(order, isPhone: true, l10n: l10n),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildTabletLayout(table, categories, filteredMenu, order) {
+  Widget _buildTabletLayout(table, categories, filteredMenu, order, AppLocalizations l10n) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text('Table ${table.number}'),
+        title: Text('${l10n.table} ${table.number}'),
         backgroundColor: Colors.white,
         actions: [
           TextButton.icon(
             onPressed: () => _handleFireAll(order),
             icon: const Icon(Icons.send_rounded, color: AppTheme.primaryBlue),
-            label: const Text('SEND', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
+            label: Text(l10n.all.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
           ),
           const SizedBox(width: 8),
         ],
@@ -105,7 +111,7 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
             child: Row(
               children: [
                 Expanded(flex: 3, child: _buildMenuGrid(filteredMenu, isPhone: false, table: table)),
-                Expanded(flex: 2, child: _buildOrderPreview(order, isPhone: false)),
+                Expanded(flex: 2, child: _buildOrderPreview(order, isPhone: false, l10n: l10n)),
               ],
             ),
           ),
@@ -158,7 +164,7 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
     );
   }
 
-  Widget _buildOrderPreview(Order? order, {required bool isPhone}) {
+  Widget _buildOrderPreview(Order? order, {required bool isPhone, required AppLocalizations l10n}) {
     final items = order?.items ?? [];
     return Container(
       margin: isPhone ? EdgeInsets.zero : const EdgeInsets.all(16),
@@ -176,7 +182,7 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('CURRENT ORDER', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
+                Text(l10n.order.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1)),
                 Text('${items.length} items', style: const TextStyle(color: AppTheme.textSecondary)),
               ],
             ),
@@ -195,7 +201,7 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
                       Expanded(child: Text(item.item.name, style: const TextStyle(fontWeight: FontWeight.w500))),
                       Text('x${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold)),
                       const SizedBox(width: 12),
-                      Text('\$${item.totalPrice.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                      Text(CurrencyFormatter.format(item.totalPrice), style: const TextStyle(fontWeight: FontWeight.bold)),
                     ],
                   ),
                 );
@@ -207,8 +213,8 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('TOTAL', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
-                Text('\$${(order?.total ?? 0).toStringAsFixed(2)}', 
+                Text(l10n.total, style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
+                Text(CurrencyFormatter.format(order?.total ?? 0),
                     style: TextStyle(fontSize: isPhone ? 28 : 24, fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
               ],
             ),
@@ -220,12 +226,13 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
 
   void _handleFireAll(Order? order) {
     if (order == null || order.items.isEmpty) return;
+    final l10n = AppLocalizations.of(context);
     
     HapticFeedback.mediumImpact();
     for (final c in Course.values) {
       SyncService.fireCourse(ref, widget.tableId, c);
     }
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Order sent to kitchen!')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.success)));
     if (Navigator.of(context).canPop()) {
       context.pop();
     }

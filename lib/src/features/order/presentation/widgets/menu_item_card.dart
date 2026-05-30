@@ -1,5 +1,5 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/features/menu/models/menu_item.dart';
 import 'package:boitex_pos/src/features/order/providers/order_provider.dart';
@@ -7,6 +7,7 @@ import 'package:boitex_pos/src/features/order/presentation/widgets/modifier_dial
 import 'package:boitex_pos/src/features/order/models/order.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
 import 'package:boitex_pos/src/core/network/sync_service.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class MenuItemCard extends ConsumerWidget {
   final int tableId;
@@ -20,6 +21,7 @@ class MenuItemCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final isPhone = MediaQuery.of(context).size.width < 600;
@@ -35,7 +37,7 @@ class MenuItemCard extends ConsumerWidget {
                 offset: const Offset(0, 4),
               ),
             ],
-            border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
+            border: Border.all(color: Colors.black12),
           ),
           child: Material(
             color: Colors.transparent,
@@ -49,7 +51,7 @@ class MenuItemCard extends ConsumerWidget {
                   ScaffoldMessenger.of(context).clearSnackBars();
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('${item.name} added'),
+                      content: Text(l10n.success),
                       backgroundColor: AppTheme.primaryBlue,
                       duration: const Duration(seconds: 1),
                     ),
@@ -62,7 +64,7 @@ class MenuItemCard extends ConsumerWidget {
                     ScaffoldMessenger.of(context).clearSnackBars();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('${item.name} added to ${course.displayName}'),
+                        content: Text(l10n.success),
                         backgroundColor: AppTheme.primaryBlue,
                       ),
                     );
@@ -106,7 +108,7 @@ class MenuItemCard extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '\$${item.price.toStringAsFixed(2)}',
+                          CurrencyFormatter.format(item.price),
                           style: TextStyle(
                             color: AppTheme.primaryBlue, 
                             fontWeight: FontWeight.bold,

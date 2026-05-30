@@ -46,7 +46,7 @@ class MenuNotifier extends StateNotifier<List<MenuItem>> {
         id: 1,
         name: 'Caesar Salad',
         category: 'Appetizers',
-        price: 8.50,
+        price: 850.00,
         modifierGroups: [
           ModifierGroup(
             id: 2,
@@ -55,23 +55,23 @@ class MenuNotifier extends StateNotifier<List<MenuItem>> {
             minSelection: 0,
             maxSelection: 1,
             options: [
-              ModifierOption(id: 201, name: 'Grilled Chicken', priceAdjustment: 4.00),
-              ModifierOption(id: 202, name: 'Shrimp', priceAdjustment: 5.00),
+              ModifierOption(id: 201, name: 'Grilled Chicken', priceAdjustment: 400.00),
+              ModifierOption(id: 202, name: 'Shrimp', priceAdjustment: 500.00),
             ],
           )
         ]
     ),
-    const MenuItem(id: 2, name: 'Garlic Bread', category: 'Appetizers', price: 4.00),
-    const MenuItem(id: 3, name: 'Mozzarella Sticks', category: 'Appetizers', price: 6.50),
-    const MenuItem(id: 4, name: 'Soup of the Day', category: 'Appetizers', price: 5.50),
+    const MenuItem(id: 2, name: 'Garlic Bread', category: 'Appetizers', price: 400.00),
+    const MenuItem(id: 3, name: 'Mozzarella Sticks', category: 'Appetizers', price: 650.00),
+    const MenuItem(id: 4, name: 'Soup of the Day', category: 'Appetizers', price: 550.00),
 
     // --- Mains ---
-    const MenuItem(id: 5, name: 'Grilled Salmon', category: 'Mains', price: 18.00),
+    const MenuItem(id: 5, name: 'Grilled Salmon', category: 'Mains', price: 1800.00),
     const MenuItem(
         id: 6,
         name: 'Ribeye Steak',
         category: 'Mains',
-        price: 24.50,
+        price: 2450.00,
         modifierGroups: [
           _tempGroup,
           ModifierGroup(
@@ -81,9 +81,9 @@ class MenuNotifier extends StateNotifier<List<MenuItem>> {
               minSelection: 0,
               maxSelection: 2,
               options: [
-                ModifierOption(id: 301, name: 'Mashed Potatoes', priceAdjustment: 2.00),
-                ModifierOption(id: 302, name: 'Fries', priceAdjustment: 1.50),
-                ModifierOption(id: 303, name: 'Seasonal Veggies', priceAdjustment: 2.50),
+                ModifierOption(id: 301, name: 'Mashed Potatoes', priceAdjustment: 200.00),
+                ModifierOption(id: 302, name: 'Fries', priceAdjustment: 150.00),
+                ModifierOption(id: 303, name: 'Seasonal Veggies', priceAdjustment: 250.00),
               ]
           ),
           ModifierGroup(
@@ -93,18 +93,18 @@ class MenuNotifier extends StateNotifier<List<MenuItem>> {
               minSelection: 0,
               maxSelection: 3,
               options: [
-                ModifierOption(id: 401, name: 'Grilled Onions', priceAdjustment: 1.00),
-                ModifierOption(id: 402, name: 'Blue Cheese Crust', priceAdjustment: 3.00),
+                ModifierOption(id: 401, name: 'Grilled Onions', priceAdjustment: 100.00),
+                ModifierOption(id: 402, name: 'Blue Cheese Crust', priceAdjustment: 300.00),
               ]
           )
         ]
     ),
-    const MenuItem(id: 7, name: 'Margherita Pizza', category: 'Mains', price: 12.00),
+    const MenuItem(id: 7, name: 'Margherita Pizza', category: 'Mains', price: 1200.00),
     const MenuItem(
         id: 8,
         name: 'Classic Burger',
         category: 'Mains',
-        price: 14.50,
+        price: 1450.00,
         modifierGroups: [
           _tempGroup,
           ModifierGroup(
@@ -117,19 +117,19 @@ class MenuNotifier extends StateNotifier<List<MenuItem>> {
                 ModifierOption(id: 501, name: 'Lettuce', priceAdjustment: 0.00),
                 ModifierOption(id: 502, name: 'Tomato', priceAdjustment: 0.00),
                 ModifierOption(id: 503, name: 'Pickles', priceAdjustment: 0.00),
-                ModifierOption(id: 504, name: 'Bacon', priceAdjustment: 2.00),
-                ModifierOption(id: 505, name: 'Cheese', priceAdjustment: 1.50),
+                ModifierOption(id: 504, name: 'Bacon', priceAdjustment: 200.00),
+                ModifierOption(id: 505, name: 'Cheese', priceAdjustment: 150.00),
               ]
           )
         ]
     ),
 
     // --- Drinks ---
-    const MenuItem(id: 9, name: 'Coca Cola', category: 'Drinks', price: 2.50),
-    const MenuItem(id: 10, name: 'Lemonade', category: 'Drinks', price: 3.00),
+    const MenuItem(id: 9, name: 'Coca Cola', category: 'Drinks', price: 250.00),
+    const MenuItem(id: 10, name: 'Lemonade', category: 'Drinks', price: 300.00),
 
     // --- Desserts ---
-    const MenuItem(id: 13, name: 'Cheesecake', category: 'Desserts', price: 6.00),
+    const MenuItem(id: 13, name: 'Cheesecake', category: 'Desserts', price: 600.00),
   ];
 }
 

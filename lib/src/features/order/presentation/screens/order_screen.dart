@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:boitex_pos/src/features/floor_plan/models/table_model.dart';
@@ -11,6 +12,7 @@ import 'package:boitex_pos/src/features/payment/presentation/widgets/split_check
 import 'package:boitex_pos/src/features/payment/providers/payment_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
 import 'package:boitex_pos/src/features/connection/providers/connection_provider.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class OrderScreen extends ConsumerStatefulWidget {
   final int tableId;
@@ -21,8 +23,7 @@ class OrderScreen extends ConsumerStatefulWidget {
 }
 
 class _OrderScreenState extends ConsumerState<OrderScreen> {
-  String _selectedCategory = 'Appetizers';
-  final List<String> _categories = ['Appetizers', 'Mains', 'Drinks', 'Desserts'];
+  String? _selectedCategory;
 
   @override
   void initState() {
@@ -34,39 +35,42 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final tables = ref.watch(tableProvider);
     final table = tables.firstWhere((t) => t.id == widget.tableId);
     final isMain = ref.watch(connectionProvider).mode == PosMode.main;
+
+    _selectedCategory ??= l10n.appetizer;
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final isPhone = constraints.maxWidth < 600;
 
         if (isPhone) {
-          return _buildPhoneLayout(table, isMain, theme);
+          return _buildPhoneLayout(table, isMain, theme, l10n);
         }
 
-        return _buildTabletLayout(table, isMain, theme);
+        return _buildTabletLayout(table, isMain, theme, l10n);
       }
     );
   }
 
-  Widget _buildPhoneLayout(TableModel table, bool isMain, ThemeData theme) {
+  Widget _buildPhoneLayout(TableModel table, bool isMain, ThemeData theme, AppLocalizations l10n) {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         backgroundColor: AppTheme.backgroundLight,
         appBar: AppBar(
-          title: Text('Table ${table.number}'),
+          title: Text('${l10n.table} ${table.number}'),
           backgroundColor: Colors.white,
           bottom: TabBar(
             labelColor: AppTheme.primaryBlue,
             unselectedLabelColor: AppTheme.textSecondary,
             indicatorColor: AppTheme.primaryBlue,
-            tabs: const [
-              Tab(text: 'MENU', icon: Icon(Icons.restaurant_menu_rounded)),
-              Tab(text: 'ORDER', icon: Icon(Icons.receipt_long_rounded)),
+            tabs: [
+              Tab(text: l10n.menu.toUpperCase(), icon: const Icon(Icons.restaurant_menu_rounded)),
+              Tab(text: l10n.order.toUpperCase(), icon: const Icon(Icons.receipt_long_rounded)),
             ],
           ),
           actions: [
@@ -81,25 +85,25 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
           children: [
             Column(
               children: [
-                _buildCategoryFilter(),
+                _buildCategoryFilter(l10n),
                 Expanded(child: _buildMenuGrid(isPhone: true)),
               ],
             ),
-            _buildOrderPanel(table, theme, isPhone: true),
+            _buildOrderPanel(table, theme, l10n, isPhone: true),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildTabletLayout(TableModel table, bool isMain, ThemeData theme) {
+  Widget _buildTabletLayout(TableModel table, bool isMain, ThemeData theme, AppLocalizations l10n) {
     final order = ref.watch(orderProvider)[widget.tableId];
     final hasPending = order?.items.any((i) => i.isCustomerOrder) ?? false;
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
       appBar: AppBar(
-        title: Text('Table ${table.number}'),
+        title: Text('${l10n.table} ${table.number}'),
         backgroundColor: Colors.white,
         actions: [
           if (hasPending && isMain)
@@ -107,7 +111,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
               padding: const EdgeInsets.only(right: 8.0),
               child: FilledButton.icon(
                 icon: const Icon(Icons.check_circle_rounded),
-                label: const Text('CONFIRM CUSTOMER ORDER'),
+                label: Text(l10n.confirmOrder.toUpperCase()),
                 style: FilledButton.styleFrom(backgroundColor: AppTheme.tertiaryGold),
                 onPressed: () {
                   ref.read(orderProvider.notifier).confirmCustomerOrders(widget.tableId);
@@ -124,7 +128,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
               padding: const EdgeInsets.only(right: 16.0),
               child: FilledButton.icon(
                 icon: const Icon(Icons.payments_rounded),
-                label: const Text('PAYMENT'),
+                label: Text(l10n.payments.toUpperCase()),
                 style: FilledButton.styleFrom(backgroundColor: AppTheme.secondaryRed),
                 onPressed: () => _showPaymentDialog(table),
               ),
@@ -137,14 +141,14 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
             flex: 3,
             child: Column(
               children: [
-                _buildCategoryFilter(),
+                _buildCategoryFilter(l10n),
                 Expanded(child: _buildMenuGrid(isPhone: false)),
               ],
             ),
           ),
           Expanded(
             flex: 2,
-            child: _buildOrderPanel(table, theme, isPhone: false),
+            child: _buildOrderPanel(table, theme, l10n, isPhone: false),
           ),
         ],
       ),
@@ -171,14 +175,15 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     );
   }
 
-  Widget _buildCategoryFilter() {
+  Widget _buildCategoryFilter(AppLocalizations l10n) {
+    final categories = [l10n.appetizer, l10n.main, l10n.dessert, l10n.drinks];
     return Container(
       color: Colors.white,
       padding: const EdgeInsets.all(16),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(
-          children: _categories.map((cat) => Padding(
+          children: categories.map((cat) => Padding(
             padding: const EdgeInsets.only(right: 8.0),
             child: ChoiceChip(
               label: Text(cat),
@@ -211,7 +216,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
     );
   }
 
-  Widget _buildOrderPanel(TableModel table, ThemeData theme, {required bool isPhone}) {
+  Widget _buildOrderPanel(TableModel table, ThemeData theme, AppLocalizations l10n, {required bool isPhone}) {
     final orders = ref.watch(orderProvider);
     final order = orders[widget.tableId];
 
@@ -234,7 +239,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('ORDER SUMMARY', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1)),
+                  Text(l10n.order.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1)),
                   _buildFireButtons(order, isPhone),
                 ],
               ),
@@ -242,17 +247,17 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
           
           Expanded(
             child: order == null || order.items.isEmpty
-                ? const Center(child: Text('Empty Order', style: TextStyle(color: AppTheme.textSecondary)))
+                ? Center(child: Text(l10n.noOrderYet, style: const TextStyle(color: AppTheme.textSecondary)))
                 : _buildOrderList(order, isPhone),
           ),
           
-          _buildFooter(order, theme, isPhone),
+          _buildFooter(order, theme, l10n, isPhone),
         ],
       ),
     );
   }
 
-  Widget _buildFooter(Order? order, ThemeData theme, bool isPhone) {
+  Widget _buildFooter(Order? order, ThemeData theme, AppLocalizations l10n, bool isPhone) {
     return Container(
       padding: EdgeInsets.all(isPhone ? 20 : 24),
       decoration: BoxDecoration(
@@ -265,8 +270,8 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text('TOTAL', style: TextStyle(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
-              Text('\$${(order?.total ?? 0).toStringAsFixed(2)}', 
+              Text(l10n.total.toUpperCase(), style: const TextStyle(color: AppTheme.textSecondary, fontWeight: FontWeight.bold)),
+              Text(CurrencyFormatter.format(order?.total ?? 0), 
                   style: (isPhone ? theme.textTheme.headlineSmall : theme.textTheme.headlineMedium)?.copyWith(color: AppTheme.primaryBlue, fontWeight: FontWeight.bold)),
             ],
           ),
@@ -283,7 +288,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
                   style: ElevatedButton.styleFrom(
                     padding: EdgeInsets.symmetric(vertical: isPhone ? 12 : 16),
                   ),
-                  child: const Text('SEND TO KITCHEN'),
+                  child: Text(l10n.sendToKitchen.toUpperCase()),
                 ),
               ),
             ],
@@ -342,7 +347,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
               ),
               Text('x${item.quantity}', style: const TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(width: 12),
-              Text('\$${item.totalPrice.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+              Text(CurrencyFormatter.format(item.totalPrice), style: const TextStyle(fontWeight: FontWeight.bold)),
             ],
           ),
         );

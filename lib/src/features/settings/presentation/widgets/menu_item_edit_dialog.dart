@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/features/menu/models/menu_item.dart';
 import 'package:boitex_pos/src/features/menu/models/modifier_group.dart';
 import 'package:boitex_pos/src/features/menu/models/modifier_option.dart';
 import 'package:boitex_pos/src/features/menu/providers/menu_provider.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class MenuItemEditDialog extends ConsumerStatefulWidget {
   final MenuItem? item;
@@ -81,6 +83,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final menuItems = ref.watch(menuProvider);
     final existingCategories = menuItems.map((e) => e.category).toSet().toList();
     if (!existingCategories.contains(_category)) {
@@ -89,7 +92,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.item == null ? 'Add Menu Item' : 'Edit Menu Item'),
+        title: Text(widget.item == null ? l10n.addItem : l10n.editItem),
         actions: [
           TextButton(
             onPressed: () {
@@ -104,7 +107,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                 Navigator.pop(context, item);
               }
             },
-            child: const Text('SAVE', style: TextStyle(color: Colors.white)),
+            child: Text(l10n.save.toUpperCase(), style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -115,8 +118,8 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
           children: [
             TextFormField(
               controller: _nameController,
-              decoration: const InputDecoration(labelText: 'Item Name', border: OutlineInputBorder()),
-              validator: (val) => val == null || val.isEmpty ? 'Required' : null,
+              decoration: InputDecoration(labelText: l10n.itemName, border: const OutlineInputBorder()),
+              validator: (val) => val == null || val.isEmpty ? l10n.fieldRequired : null,
             ),
             const SizedBox(height: 16),
             Row(
@@ -124,7 +127,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                 Expanded(
                   child: DropdownButtonFormField<String>(
                     value: _category,
-                    decoration: const InputDecoration(labelText: 'Category', border: OutlineInputBorder()),
+                    decoration: InputDecoration(labelText: l10n.category, border: const OutlineInputBorder()),
                     items: existingCategories.map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
                     onChanged: (val) {
                       if (val != null) setState(() => _category = val);
@@ -140,33 +143,33 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _priceController,
-              decoration: const InputDecoration(labelText: 'Base Price', border: OutlineInputBorder(), prefixText: '\$'),
+              decoration: InputDecoration(labelText: l10n.price, border: const OutlineInputBorder(), suffixText: 'DA'),
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              validator: (val) => val == null || double.tryParse(val) == null ? 'Invalid price' : null,
+              validator: (val) => val == null || double.tryParse(val) == null ? l10n.error : null,
             ),
             const SizedBox(height: 32),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Modifier Groups', style: Theme.of(context).textTheme.titleLarge),
+                Text(l10n.modifierGroups, style: Theme.of(context).textTheme.titleLarge),
                 ElevatedButton.icon(
                   onPressed: _addModifierGroup,
                   icon: const Icon(Icons.add),
-                  label: const Text('Add Group'),
+                  label: Text(l10n.addModifierGroup),
                 ),
               ],
             ),
             const Divider(),
             if (_modifierGroups.isEmpty)
-              const Center(child: Padding(padding: EdgeInsets.all(16.0), child: Text('No modifiers for this item.'))),
-            ..._modifierGroups.asMap().entries.map((entry) => _buildModifierGroupEditor(entry.key, entry.value)),
+              Center(child: Padding(padding: const EdgeInsets.all(16.0), child: Text(l10n.noModifiers))),
+            ..._modifierGroups.asMap().entries.map((entry) => _buildModifierGroupEditor(entry.key, entry.value, l10n)),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildModifierGroupEditor(int index, ModifierGroup group) {
+  Widget _buildModifierGroupEditor(int index, ModifierGroup group, AppLocalizations l10n) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
@@ -178,7 +181,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                 Expanded(
                   child: TextFormField(
                     initialValue: group.name,
-                    decoration: const InputDecoration(labelText: 'Group Name'),
+                    decoration: InputDecoration(labelText: l10n.groupName),
                     onChanged: (val) => _modifierGroups[index] = group.copyWith(name: val),
                   ),
                 ),
@@ -194,12 +197,12 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                   value: group.isRequired,
                   onChanged: (val) => setState(() => _modifierGroups[index] = group.copyWith(isRequired: val ?? false)),
                 ),
-                const Text('Required'),
+                Text(l10n.required),
                 const SizedBox(width: 16),
                 Expanded(
                   child: TextFormField(
                     initialValue: group.minSelection.toString(),
-                    decoration: const InputDecoration(labelText: 'Min'),
+                    decoration: InputDecoration(labelText: l10n.minSelection),
                     keyboardType: TextInputType.number,
                     onChanged: (val) => _modifierGroups[index] = group.copyWith(minSelection: int.tryParse(val) ?? 0),
                   ),
@@ -208,7 +211,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                 Expanded(
                   child: TextFormField(
                     initialValue: group.maxSelection.toString(),
-                    decoration: const InputDecoration(labelText: 'Max'),
+                    decoration: InputDecoration(labelText: l10n.maxSelection),
                     keyboardType: TextInputType.number,
                     onChanged: (val) => _modifierGroups[index] = group.copyWith(maxSelection: int.tryParse(val) ?? 1),
                   ),
@@ -216,7 +219,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
               ],
             ),
             const SizedBox(height: 12),
-            const Align(alignment: Alignment.centerLeft, child: Text('Options:', style: TextStyle(fontWeight: FontWeight.bold))),
+            Align(alignment: Alignment.centerLeft, child: Text('${l10n.options}:', style: const TextStyle(fontWeight: FontWeight.bold))),
             ...group.options.asMap().entries.map((optEntry) {
               final optIndex = optEntry.key;
               final option = optEntry.value;
@@ -226,7 +229,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                     flex: 3,
                     child: TextFormField(
                       initialValue: option.name,
-                      decoration: const InputDecoration(hintText: 'Option Name'),
+                      decoration: InputDecoration(hintText: l10n.optionName),
                       onChanged: (val) {
                         final updatedOptions = List<ModifierOption>.from(group.options);
                         updatedOptions[optIndex] = option.copyWith(name: val);
@@ -239,7 +242,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                     flex: 2,
                     child: TextFormField(
                       initialValue: option.priceAdjustment.toString(),
-                      decoration: const InputDecoration(hintText: 'Price +', prefixText: '\$'),
+                      decoration: InputDecoration(hintText: l10n.priceAdjustment, suffixText: 'DA'),
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
                       onChanged: (val) {
                         final updatedOptions = List<ModifierOption>.from(group.options);
@@ -258,7 +261,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
             TextButton.icon(
               onPressed: () => _addModifierOption(index),
               icon: const Icon(Icons.add),
-              label: const Text('Add Option'),
+              label: Text(l10n.addOption),
             ),
           ],
         ),
@@ -267,16 +270,17 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
   }
 
   void _showNewCategoryDialog() {
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('New Category'),
+        title: Text(l10n.category),
         content: TextField(
           controller: _newCategoryController,
-          decoration: const InputDecoration(hintText: 'Enter category name'),
+          decoration: InputDecoration(hintText: l10n.itemName),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           ElevatedButton(
             onPressed: () {
               if (_newCategoryController.text.isNotEmpty) {
@@ -285,7 +289,7 @@ class _MenuItemEditDialogState extends ConsumerState<MenuItemEditDialog> {
                 Navigator.pop(context);
               }
             },
-            child: const Text('Add'),
+            child: Text(l10n.save),
           ),
         ],
       ),

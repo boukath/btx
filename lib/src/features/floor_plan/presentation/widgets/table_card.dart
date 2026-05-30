@@ -7,6 +7,7 @@ import 'package:boitex_pos/src/features/order/providers/order_provider.dart';
 import 'package:boitex_pos/src/features/connection/providers/connection_provider.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/widgets/qr_code_dialog.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class TableCard extends ConsumerStatefulWidget {
   final TableModel table;
@@ -234,7 +235,7 @@ class _TableCardState extends ConsumerState<TableCard> {
       ),
       child: Center(
         child: Text(
-          "$count",
+          "DZDcount",
           style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
         ),
       ),
@@ -268,6 +269,7 @@ class _ElapsedTimeWidget extends StatelessWidget {
       builder: (context, snapshot) {
         final diff = DateTime.now().difference(seatedAt!);
         final icon = Icons.access_time_rounded;
+        final minutes = diff.inMinutes;
         
         return Row(
           mainAxisSize: MainAxisSize.min,
@@ -275,7 +277,7 @@ class _ElapsedTimeWidget extends StatelessWidget {
             Icon(icon, size: 14, color: color),
             const SizedBox(width: 4),
             Text(
-              '${diff.inMinutes} min',
+              AppLocalizations.of(context).minutesShort(minutes.toString()),
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,

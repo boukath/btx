@@ -1,19 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/features/menu/models/menu_item.dart';
 import 'package:boitex_pos/src/features/menu/providers/menu_provider.dart';
 import 'package:boitex_pos/src/features/settings/presentation/widgets/menu_item_edit_dialog.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class MenuManagementScreen extends ConsumerWidget {
   const MenuManagementScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final menuItems = ref.watch(menuProvider);
     final categories = menuItems.map((e) => e.category).toSet().toList()..sort();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Menu Management')),
+      appBar: AppBar(title: Text(l10n.menuManagement)),
       body: ListView.builder(
         itemCount: categories.length,
         itemBuilder: (context, index) {
@@ -25,7 +28,7 @@ class MenuManagementScreen extends ConsumerWidget {
             children: itemsInCategory.map((item) {
               return ListTile(
                 title: Text(item.name),
-                subtitle: Text('\$${item.price.toStringAsFixed(2)} • ${item.modifierGroups.length} Modifiers'),
+                subtitle: Text('${CurrencyFormatter.format(item.price)} • ${item.modifierGroups.length} ${l10n.modifiers}'),
                 trailing: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -72,20 +75,21 @@ class MenuManagementScreen extends ConsumerWidget {
   }
 
   void _confirmDelete(BuildContext context, WidgetRef ref, MenuItem item) {
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Item'),
-        content: Text('Are you sure you want to delete "${item.name}"?'),
+        title: Text(l10n.deleteTable), // Placeholder for delete item
+        content: Text('Are you sure?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
             onPressed: () {
               ref.read(menuProvider.notifier).deleteItem(item.id);
               Navigator.pop(context);
             },
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),

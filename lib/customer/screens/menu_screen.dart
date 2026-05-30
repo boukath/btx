@@ -189,7 +189,7 @@ class _MenuItemCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold), maxLines: 2, overflow: TextOverflow.ellipsis),
               const SizedBox(height: 4),
-              Text('\$${item.price.toStringAsFixed(2)}', style: const TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.w600)),
+              Text('\\$${item.price.toStringAsFixed(2)}', style: const TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.w600)),
             ],
           ),
         ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/core/auth/auth_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -57,6 +58,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       body: Container(
@@ -123,7 +125,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'PREMIUM POS SYSTEM',
+                                l10n.loginTitle.toUpperCase(),
                                 style: theme.textTheme.labelSmall?.copyWith(
                                   letterSpacing: 2,
                                   color: AppTheme.textSecondary,
@@ -136,21 +138,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               TextFormField(
                                 controller: _restaurantIdController,
                                 keyboardType: TextInputType.number,
-                                decoration: const InputDecoration(
-                                  labelText: 'Restaurant ID',
-                                  prefixIcon: Icon(Icons.store_rounded),
+                                decoration: InputDecoration(
+                                  labelText: l10n.restaurantIdLabel,
+                                  prefixIcon: const Icon(Icons.store_rounded),
                                 ),
-                                validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+                                validator: (value) => (value == null || value.isEmpty) ? l10n.fieldRequired : null,
                               ),
                               const SizedBox(height: 20),
 
                               TextFormField(
                                 controller: _usernameController,
-                                decoration: const InputDecoration(
-                                  labelText: 'Username',
-                                  prefixIcon: Icon(Icons.person_rounded),
+                                decoration: InputDecoration(
+                                  labelText: l10n.usernameLabel,
+                                  prefixIcon: const Icon(Icons.person_rounded),
                                 ),
-                                validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+                                validator: (value) => (value == null || value.isEmpty) ? l10n.fieldRequired : null,
                               ),
                               const SizedBox(height: 20),
 
@@ -158,7 +160,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 controller: _passwordController,
                                 obscureText: _obscurePassword,
                                 decoration: InputDecoration(
-                                  labelText: 'Password',
+                                  labelText: l10n.passwordLabel,
                                   prefixIcon: const Icon(Icons.lock_rounded),
                                   suffixIcon: IconButton(
                                     icon: Icon(
@@ -168,7 +170,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                     onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                                   ),
                                 ),
-                                validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+                                validator: (value) => (value == null || value.isEmpty) ? l10n.fieldRequired : null,
                               ),
                               SizedBox(height: isPhone ? 32 : 40),
 
@@ -183,16 +185,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                           width: 24,
                                           child: CircularProgressIndicator(strokeWidth: 2, color: AppTheme.primaryBlue),
                                         )
-                                      : const Text('SIGN IN'),
+                                      : Text(l10n.signIn.toUpperCase()),
                                 ),
                               ),
                               const SizedBox(height: 16),
 
                               TextButton(
                                 onPressed: () {},
-                                child: const Text(
-                                  'Forgot PIN?',
-                                  style: TextStyle(color: AppTheme.secondaryRed),
+                                child: Text(
+                                  l10n.forgotPin,
+                                  style: const TextStyle(color: AppTheme.secondaryRed),
                                 ),
                               ),
                             ],

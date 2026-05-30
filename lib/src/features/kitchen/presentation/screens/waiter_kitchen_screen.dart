@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/features/order/providers/order_provider.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class WaiterKitchenScreen extends ConsumerWidget {
   const WaiterKitchenScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final orders = ref.watch(orderProvider);
     final tables = ref.watch(tableProvider);
 
@@ -23,12 +25,12 @@ class WaiterKitchenScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
       appBar: AppBar(
-        title: const Text('KITCHEN STATUS', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+        title: Text(l10n.kitchenDisplay.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.5)),
         backgroundColor: Colors.white,
         centerTitle: true,
       ),
       body: firedItems.isEmpty
-        ? const Center(child: Text('No items in kitchen', style: TextStyle(color: AppTheme.textSecondary)))
+        ? Center(child: Text(l10n.noFiredItems, style: const TextStyle(color: AppTheme.textSecondary)))
         : ListView.builder(
             padding: const EdgeInsets.all(20),
             itemCount: firedItems.length,
@@ -64,7 +66,7 @@ class WaiterKitchenScreen extends ConsumerWidget {
                     ),
                     const Icon(Icons.timer_outlined, size: 16, color: AppTheme.textSecondary),
                     const SizedBox(width: 4),
-                    const Text('12m', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    Text(l10n.minutesShort('12'), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                   ],
                 ),
               );

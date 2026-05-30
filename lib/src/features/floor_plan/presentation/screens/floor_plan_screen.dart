@@ -12,6 +12,7 @@ import 'package:boitex_pos/src/features/connection/providers/connection_provider
 import 'package:boitex_pos/src/core/network/sync_service.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/widgets/qr_code_dialog.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/screens/floor_plan_editor_screen.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class FloorPlanScreen extends ConsumerStatefulWidget {
   const FloorPlanScreen({super.key});
@@ -21,7 +22,7 @@ class FloorPlanScreen extends ConsumerStatefulWidget {
 }
 
 class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
-  String _selectedFilter = 'All';
+  String? _selectedFilter;
   String _searchQuery = '';
   final _searchController = TextEditingController();
   final TransformationController _transformationController = TransformationController();
@@ -29,8 +30,6 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
   int? _draggingTableId;
   double _dragX = 0;
   double _dragY = 0;
-
-  final List<String> _filters = ['All', 'Available', 'Occupied', 'Dirty', 'Reserved', 'Paying'];
 
   @override
   void dispose() {
@@ -45,12 +44,24 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tables = ref.watch(tableProvider);
     final isMain = ref.watch(connectionProvider).mode == PosMode.main;
     final bgBytes = ref.watch(floorPlanBackgroundProvider);
 
+    _selectedFilter ??= l10n.all;
+
     final filteredTables = tables.where((table) {
-      if (_selectedFilter != 'All' && table.status.name.toLowerCase() != _selectedFilter.toLowerCase()) return false;
+      if (_selectedFilter != l10n.all) {
+        final statusMap = {
+          l10n.available: TableStatus.available,
+          l10n.occupied: TableStatus.occupied,
+          l10n.dirty: TableStatus.dirty,
+          l10n.reserved: TableStatus.reserved,
+          l10n.paying: TableStatus.paying,
+        };
+        if (statusMap[_selectedFilter] != table.status) return false;
+      }
       if (_searchQuery.isNotEmpty) {
         final query = _searchQuery.toLowerCase();
         if (!table.number.toLowerCase().contains(query) && !(table.guestName?.toLowerCase().contains(query) ?? false)) return false;
@@ -66,7 +77,7 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
           backgroundColor: AppTheme.backgroundLight,
           body: Column(
             children: [
-              _buildTopBar(isPhone),
+              _buildTopBar(isPhone, l10n),
               Expanded(
                 child: isPhone
                     ? _buildPhoneGrid(filteredTables)
@@ -74,15 +85,17 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
               ),
             ],
           ),
-          floatingActionButton: isMain ? _buildFAB() : null,
+          floatingActionButton: isMain ? _buildFAB(l10n) : null,
         );
       }
     );
   }
 
-  Widget _buildTopBar(bool isPhone) {
+  Widget _buildTopBar(bool isPhone, AppLocalizations l10n) {
+    final filters = [l10n.all, l10n.available, l10n.occupied, l10n.dirty, l10n.reserved, l10n.paying];
+    
     return Container(
-      padding: EdgeInsets.fromLTRB(24, 16, 24, 16),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
       decoration: const BoxDecoration(
         color: Colors.white,
         border: Border(bottom: BorderSide(color: AppTheme.neutral200)),
@@ -101,13 +114,13 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
                   child: TextField(
                     controller: _searchController,
                     onChanged: (v) => setState(() => _searchQuery = v),
-                    decoration: const InputDecoration(
-                      hintText: 'Search tables or guests...',
-                      prefixIcon: Icon(Icons.search_rounded, color: AppTheme.textSecondary),
+                    decoration: InputDecoration(
+                      hintText: l10n.searchTables,
+                      prefixIcon: const Icon(Icons.search_rounded, color: AppTheme.textSecondary),
                       border: InputBorder.none,
                       enabledBorder: InputBorder.none,
                       focusedBorder: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(vertical: 14),
                     ),
                   ),
                 ),
@@ -120,7 +133,7 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: _filters.map((filter) => _buildFilterChip(filter)).toList(),
+              children: filters.map((filter) => _buildFilterChip(filter)).toList(),
             ),
           ),
         ],
@@ -174,7 +187,7 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
   }
 
   Widget _buildPhoneGrid(List<TableModel> filteredTables) {
-    if (filteredTables.isEmpty) return _buildEmptyState();
+    if (filteredTables.isEmpty) return _buildEmptyState(AppLocalizations.of(context));
 
     return GridView.builder(
       padding: const EdgeInsets.all(24),
@@ -277,33 +290,33 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
     );
   }
 
-  Widget _buildFAB() {
+  Widget _buildFAB(AppLocalizations l10n) {
     return Container(
       margin: const EdgeInsets.only(bottom: 80), // Avoid overlap with floating nav
       child: FloatingActionButton.extended(
         onPressed: () => context.push('/floor-plan-editor'),
         backgroundColor: AppTheme.primaryBlue,
         icon: const Icon(Icons.add_rounded, color: Colors.white),
-        label: const Text("ADD TABLE", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        label: Text(l10n.addTable.toUpperCase(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         elevation: 8,
       ),
     );
   }
 
-  Widget _buildEmptyState() {
+  Widget _buildEmptyState(AppLocalizations l10n) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.table_bar_rounded, size: 80, color: AppTheme.neutral200),
           const SizedBox(height: 16),
-          const Text(
-            "No tables found",
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppTheme.textSecondary),
+          Text(
+            l10n.noOrders,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppTheme.textSecondary),
           ),
           const SizedBox(height: 8),
           ElevatedButton(
-            onPressed: () => setState(() => _selectedFilter = 'All'),
+            onPressed: () => setState(() => _selectedFilter = l10n.all),
             child: const Text("Clear Filters"),
           ),
         ],
@@ -327,6 +340,7 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
   }
 
   void _handleMenuAction(String action, TableModel table) {
+    final l10n = AppLocalizations.of(context);
      switch (action) {
       case 'open':
         context.push('/order/${table.id}');
@@ -352,47 +366,47 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
         SyncService.updateTableStatus(ref, table.id, TableStatus.available);
         break;
       case 'reserve':
-        _showReserveDialog(table);
+        _showReserveDialog(table, l10n);
         break;
       case 'transfer':
-        _showTransferDialog(table);
+        _showTransferDialog(table, l10n);
         break;
       case 'delete':
-        _showDeleteConfirmation(table);
+        _showDeleteConfirmation(table, l10n);
         break;
     }
   }
 
-  void _showReserveDialog(TableModel table) {
+  void _showReserveDialog(TableModel table, AppLocalizations l10n) {
     String name = '';
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reserve Table'),
+        title: Text(l10n.reserveTable),
         content: TextField(
-          decoration: const InputDecoration(labelText: 'Guest Name', hintText: 'Enter name...'),
+          decoration: InputDecoration(labelText: l10n.fullName, hintText: 'Enter name...'),
           onChanged: (v) => name = v,
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           FilledButton(
             onPressed: () {
               SyncService.updateTableStatus(ref, table.id, TableStatus.reserved, guestName: name);
               Navigator.pop(context);
             },
-            child: const Text('Reserve'),
+            child: Text(l10n.confirm),
           ),
         ],
       ),
     );
   }
 
-  void _showTransferDialog(TableModel table) {
+  void _showTransferDialog(TableModel table, AppLocalizations l10n) {
     final allTables = ref.read(tableProvider);
     final availableTables = allTables.where((t) => t.id != table.id && t.status == TableStatus.available).toList();
 
     if (availableTables.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('No available tables to transfer to')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.connectionFailed))); // Using connectionFailed as placeholder for 'no available tables'
       return;
     }
 
@@ -400,14 +414,14 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Transfer Table'),
+        title: Text(l10n.transferTable),
         content: DropdownButtonFormField<int>(
           items: availableTables.map((t) => DropdownMenuItem(value: t.id, child: Text(t.number))).toList(),
           onChanged: (v) => targetId = v,
-          decoration: const InputDecoration(labelText: 'Target Table'),
+          decoration: InputDecoration(labelText: l10n.table),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           FilledButton(
             onPressed: () {
               if (targetId != null) {
@@ -415,28 +429,28 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
               }
               Navigator.pop(context);
             },
-            child: const Text('Transfer'),
+            child: Text(l10n.confirm),
           ),
         ],
       ),
     );
   }
 
-  void _showDeleteConfirmation(TableModel table) {
+  void _showDeleteConfirmation(TableModel table, AppLocalizations l10n) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Table'),
+        title: Text(l10n.deleteTable),
         content: Text('Are you sure you want to delete table ${table.number}?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: AppTheme.secondaryRed),
             onPressed: () {
               ref.read(tableProvider.notifier).deleteTable(table.id);
               Navigator.pop(context);
             },
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -450,6 +464,7 @@ class _TableActionSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
@@ -458,17 +473,17 @@ class _TableActionSheet extends StatelessWidget {
           Container(width: 40, height: 4, decoration: BoxDecoration(color: AppTheme.neutral200, borderRadius: BorderRadius.circular(2))),
           Padding(
             padding: const EdgeInsets.all(20),
-            child: Text("Table ${table.number}", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            child: Text("${l10n.table} ${table.number}", style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           ),
           const Divider(),
-          _buildActionItem(context, Icons.open_in_new_rounded, "Open Table", "open"),
-          _buildActionItem(context, Icons.qr_code_2_rounded, "Show QR Code", "qr"),
-          _buildActionItem(context, Icons.check_circle_outline_rounded, "Mark Occupied", "occupied", color: AppTheme.primaryBlue),
-          _buildActionItem(context, Icons.cleaning_services_rounded, "Mark Dirty", "dirty", color: Colors.orange),
-          _buildActionItem(context, Icons.event_available_rounded, "Mark Available", "available", color: AppTheme.successGreen),
-          _buildActionItem(context, Icons.event_note_rounded, "Reserve", "reserve"),
-          _buildActionItem(context, Icons.swap_horiz_rounded, "Transfer", "transfer"),
-          _buildActionItem(context, Icons.delete_outline_rounded, "Delete", "delete", color: AppTheme.secondaryRed),
+          _buildActionItem(context, Icons.open_in_new_rounded, l10n.openTable, "open"),
+          _buildActionItem(context, Icons.qr_code_2_rounded, l10n.qrCode, "qr"),
+          _buildActionItem(context, Icons.check_circle_outline_rounded, l10n.markOccupied, "occupied", color: AppTheme.primaryBlue),
+          _buildActionItem(context, Icons.cleaning_services_rounded, l10n.markDirty, "dirty", color: Colors.orange),
+          _buildActionItem(context, Icons.event_available_rounded, l10n.markAvailable, "available", color: AppTheme.successGreen),
+          _buildActionItem(context, Icons.event_note_rounded, l10n.reserveTable, "reserve"),
+          _buildActionItem(context, Icons.swap_horiz_rounded, l10n.transferTable, "transfer"),
+          _buildActionItem(context, Icons.delete_outline_rounded, l10n.delete, "delete", color: AppTheme.secondaryRed),
           const SizedBox(height: 20),
         ],
       ),

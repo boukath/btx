@@ -5,12 +5,14 @@ import 'package:boitex_pos/src/features/order/models/order.dart';
 import 'package:boitex_pos/src/features/order/providers/order_provider.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class KitchenDisplay extends ConsumerWidget {
   const KitchenDisplay({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final orders = ref.watch(orderProvider);
     final tables = ref.watch(tableProvider);
 
@@ -23,13 +25,13 @@ class KitchenDisplay extends ConsumerWidget {
         return Scaffold(
           backgroundColor: AppTheme.backgroundLight,
           body: activeOrders.isEmpty
-              ? const Center(
+              ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.soup_kitchen_rounded, size: 80, color: Colors.black12),
-                      SizedBox(height: 16),
-                      Text('Kitchen is ready for orders', style: TextStyle(color: AppTheme.textSecondary, fontSize: 18)),
+                      const Icon(Icons.soup_kitchen_rounded, size: 80, color: Colors.black12),
+                      const SizedBox(height: 16),
+                      Text(l10n.noFiredItems, style: const TextStyle(color: AppTheme.textSecondary, fontSize: 18)),
                     ],
                   ),
                 )
@@ -64,6 +66,7 @@ class _KitchenTicket extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final firedItems = order.items.where((i) => i.isFired).toList();
     
     return Container(
@@ -84,9 +87,9 @@ class _KitchenTicket extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('TABLE $tableNumber', 
+                Text('${l10n.table.toUpperCase()} $tableNumber', 
                     style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: isPhone ? 18 : 20)),
-                Text('${DateTime.now().difference(order.openedAt).inMinutes}m ago', 
+                Text(l10n.minutesShort(DateTime.now().difference(order.openedAt).inMinutes.toString()),
                     style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold, fontSize: isPhone ? 11 : 12)),
               ],
             ),

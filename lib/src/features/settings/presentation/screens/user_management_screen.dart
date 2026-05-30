@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/core/auth/models/user.dart';
 import 'package:boitex_pos/src/core/auth/providers/user_provider.dart';
 import 'package:boitex_pos/src/features/settings/presentation/widgets/user_edit_dialog.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class UserManagementScreen extends ConsumerWidget {
   const UserManagementScreen({super.key});
@@ -10,9 +11,10 @@ class UserManagementScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final users = ref.watch(userProvider);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('User Management')),
+      appBar: AppBar(title: Text(l10n.userManagement)),
       body: ListView.builder(
         itemCount: users.length,
         itemBuilder: (context, index) {
@@ -21,7 +23,7 @@ class UserManagementScreen extends ConsumerWidget {
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: ListTile(
               title: Text(user.fullName),
-              subtitle: Text('${user.username} • ${user.role.toString().split('.').last.toUpperCase()}'),
+              subtitle: Text('${user.username} • ${_getRoleName(user.role, l10n)}'),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -49,17 +51,17 @@ class UserManagementScreen extends ConsumerWidget {
                       showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('Delete User'),
-                          content: const Text('Are you sure you want to delete this user?'),
+                          title: Text(l10n.deleteTable), // Using deleteTable as generic delete
+                          content: const Text('Are you sure?'),
                           actions: [
-                            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                            TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
                             ElevatedButton(
                               style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
                               onPressed: () {
                                 ref.read(userProvider.notifier).deleteUser(user.id);
                                 Navigator.pop(context);
                               },
-                              child: const Text('Delete'),
+                              child: Text(l10n.delete),
                             ),
                           ],
                         ),
@@ -85,5 +87,11 @@ class UserManagementScreen extends ConsumerWidget {
         child: const Icon(Icons.add),
       ),
     );
+  }
+
+  String _getRoleName(UserRole role, AppLocalizations l10n) {
+    if (role == UserRole.admin) return l10n.admin.toUpperCase();
+    if (role == UserRole.waiter) return l10n.waiter.toUpperCase();
+    return '';
   }
 }

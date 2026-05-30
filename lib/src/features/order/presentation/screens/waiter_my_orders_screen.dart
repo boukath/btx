@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
@@ -64,7 +65,7 @@ class WaiterMyOrdersScreen extends ConsumerWidget {
                                 ),
                               ],
                             ),
-                            Text('\$${order.total.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppTheme.primaryBlue)),
+                            Text(CurrencyFormatter.format(order.total), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppTheme.primaryBlue)),
                           ],
                         ),
                       ],

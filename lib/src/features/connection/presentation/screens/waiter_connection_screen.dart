@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/features/connection/providers/connection_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class WaiterConnectionScreen extends ConsumerStatefulWidget {
   const WaiterConnectionScreen({super.key});
@@ -36,6 +37,7 @@ class _WaiterConnectionScreenState extends ConsumerState<WaiterConnectionScreen>
   @override
   Widget build(BuildContext context) {
     final connection = ref.watch(connectionProvider);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -64,7 +66,7 @@ class _WaiterConnectionScreenState extends ConsumerState<WaiterConnectionScreen>
                       ),
                       const SizedBox(height: 32),
                       Text(
-                        'Connect to Main POS',
+                        l10n.connectionTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: isPhone ? 24 : 28, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
                       ),
@@ -91,7 +93,7 @@ class _WaiterConnectionScreenState extends ConsumerState<WaiterConnectionScreen>
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
-                                  connection.connectionError!,
+                                  l10n.connectionFailed,
                                   style: const TextStyle(color: AppTheme.secondaryRed, fontWeight: FontWeight.bold, fontSize: 13),
                                 ),
                               ),
@@ -137,9 +139,9 @@ class _WaiterConnectionScreenState extends ConsumerState<WaiterConnectionScreen>
                           child: _isConnecting
                             ? FadeTransition(
                                 opacity: _loadingController,
-                                child: const Text('CONNECTING...', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                                child: Text(l10n.connecting.toUpperCase(), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                               )
-                            : const Text('CONNECT', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
+                            : Text(l10n.connect.toUpperCase(), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -147,13 +149,13 @@ class _WaiterConnectionScreenState extends ConsumerState<WaiterConnectionScreen>
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           TextButton(
-                            onPressed: _showHelpDialog,
-                            child: const Text('Need Help?', style: TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.bold)),
+                            onPressed: () => _showHelpDialog(l10n),
+                            child: Text(l10n.help, style: const TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.bold)),
                           ),
                           const SizedBox(width: 16),
                           TextButton(
                             onPressed: () {},
-                            child: const Text('Demo Mode', style: TextStyle(color: AppTheme.textSecondary)),
+                            child: Text(l10n.demoMode, style: const TextStyle(color: AppTheme.textSecondary)),
                           ),
                         ],
                       ),
@@ -168,27 +170,14 @@ class _WaiterConnectionScreenState extends ConsumerState<WaiterConnectionScreen>
     );
   }
 
-  void _showHelpDialog() {
+  void _showHelpDialog(AppLocalizations l10n) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Connection Help'),
-        content: const Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('1. Check Network:', style: TextStyle(fontWeight: FontWeight.bold)),
-            Text('Make sure both devices are on the same Wi-Fi/Ethernet network.'),
-            SizedBox(height: 12),
-            Text('2. Check Firewall:', style: TextStyle(fontWeight: FontWeight.bold)),
-            Text('Ensure the Windows Firewall on the Main POS computer allows port 8080.'),
-            SizedBox(height: 12),
-            Text('3. Verify IP:', style: TextStyle(fontWeight: FontWeight.bold)),
-            Text('The IP must match exactly what is shown on the Main POS screen.'),
-          ],
-        ),
+        title: Text(l10n.help),
+        content: Text(l10n.connectionHelp),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('GOT IT')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.ok.toUpperCase())),
         ],
       ),
     );

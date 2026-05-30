@@ -1,0 +1,225 @@
+{
+  "@@locale": "en",
+  "appName": "Boitex POS",
+  "loginTitle": "Restaurant POS",
+  "restaurantIdLabel": "Restaurant ID",
+  "usernameLabel": "Username",
+  "passwordLabel": "Password",
+  "rememberMe": "Remember me",
+  "forgotPin": "Forgot PIN?",
+  "signIn": "Sign In",
+  "invalidCredentials": "Invalid credentials",
+  "fieldRequired": "Required",
+  "contactAdmin": "Contact administrator",
+
+  "floorPlan": "Floor Plan",
+  "orders": "Orders",
+  "payments": "Payments",
+  "kitchen": "Kitchen",
+  "dashboard": "Dashboard",
+  "settings": "Settings",
+  "myOrders": "My Orders",
+  "all": "All",
+  "available": "Available",
+  "occupied": "Occupied",
+  "dirty": "Dirty",
+  "reserved": "Reserved",
+  "paying": "Paying",
+  "searchTables": "Search tables or guests…",
+  "addTable": "Add Table",
+  "tableNumber": "Table number",
+  "seats": "seats",
+  "table": "Table",
+  "openTable": "Open Table",
+  "markOccupied": "Mark as Occupied",
+  "markDirty": "Mark as Dirty",
+  "markAvailable": "Mark as Available",
+  "reserveTable": "Reserve Table",
+  "transferTable": "Transfer Table",
+  "splitTable": "Split Table",
+  "mergeTables": "Merge Tables",
+  "changeSeats": "Change Seats",
+  "assignServer": "Assign Server",
+  "printBill": "Print Bill",
+  "closeTable": "Close Table",
+  "deleteTable": "Delete Table",
+  "qrCode": "QR Code",
+  "copyUrl": "Copy URL",
+  "editTable": "Edit Table",
+  "addNewTable": "Add New Table",
+  "tableNumberHint": "e.g. T5",
+  "numberOfSeats": "Number of seats",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "delete": "Delete",
+
+  "orderForTable": "Order – Table {tableNumber}",
+  "@orderForTable": {
+    "placeholders": {
+      "tableNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "menu": "Menu",
+  "order": "Order",
+  "seat": "Seat",
+  "course": "Course",
+  "appetizer": "Appetizer",
+  "main": "Main",
+  "dessert": "Dessert",
+  "drinks": "Drinks",
+  "specialInstructions": "Special instructions",
+  "addToOrder": "Add to Order",
+  "noOrderYet": "No order yet. Add items from the menu.",
+  "splitAndPay": "Split & Pay",
+  "sendToKitchen": "Send to Kitchen",
+  "fireAppetizers": "Fire Appetizers",
+  "fireMains": "Fire Mains",
+  "fireDesserts": "Fire Desserts",
+  "fired": "Fired",
+  "courseFired": "{course} fired!",
+  "@courseFired": {
+    "placeholders": {
+      "course": {
+        "type": "String"
+      }
+    }
+  },
+  "sendToCashier": "Send to Cashier",
+  "pendingCustomerOrder": "Customer order pending – Review and Confirm",
+  "confirmOrder": "Confirm Order",
+  "modifiers": "Modifiers",
+  "required": "Required",
+  "selectOption": "Select an option",
+
+  "splitCheck": "Split Check",
+  "splitBySeat": "Split by Seat",
+  "customSplit": "Custom Split",
+  "equalSplit": "Equal Split",
+  "numberOfGuests": "Number of guests",
+  "createChecks": "Create Checks",
+  "check": "Check",
+  "subtotal": "Subtotal",
+  "tip": "Tip",
+  "total": "Total",
+  "pay": "Pay",
+  "confirmPayment": "Confirm payment of {amount}?",
+  "@confirmPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentSuccessful": "Payment successful",
+  "noChecksCreated": "No checks created. Go back and split the order first.",
+  "paymentProcessedMainOnly": "Payment can only be processed on Main POS",
+
+  "dashboardTitle": "Dashboard",
+  "overview": "Overview",
+  "todayRevenue": "Today's Revenue",
+  "activeOrders": "Active Orders",
+  "occupancyRate": "Occupancy Rate",
+  "pendingPayments": "Pending Payments",
+  "quickActions": "Quick Actions",
+  "newOrder": "New Order",
+  "manageTables": "Manage Tables",
+  "takePayment": "Take Payment",
+  "reservations": "Reservations",
+  "printReports": "Print Reports",
+  "liveFloorStatus": "Live Floor Status",
+  "activeOrdersFeed": "Active Orders",
+  "noOrders": "No active orders",
+  "dining": "Dining",
+  "ordering": "Ordering",
+  "seated": "Seated",
+  "minutesShort": "{minutes}m",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+
+  "settingsTitle": "Settings",
+  "restaurantInfo": "Restaurant Info",
+  "restaurantName": "Restaurant Name",
+  "currency": "Currency",
+  "manageUsers": "Manage Users",
+  "manageMenu": "Manage Menu",
+  "editFloorPlan": "Edit Floor Plan",
+  "logout": "Logout",
+  "profile": "Profile",
+  "userManagement": "User Management",
+  "addUser": "Add User",
+  "editUser": "Edit User",
+  "fullName": "Full Name",
+  "role": "Role",
+  "admin": "Admin",
+  "waiter": "Waiter",
+  "isActive": "Is Active",
+  "active": "Active",
+  "inactive": "Inactive",
+  "save": "Save",
+
+  "menuManagement": "Menu Management",
+  "addItem": "Add Item",
+  "editItem": "Edit Item",
+  "itemName": "Item Name",
+  "category": "Category",
+  "price": "Price",
+  "modifierGroups": "Modifier Groups",
+  "addModifierGroup": "Add Modifier Group",
+  "groupName": "Group Name",
+  "isRequired": "Is Required",
+  "minSelection": "Min Selection",
+  "maxSelection": "Max Selection",
+  "options": "Options",
+  "addOption": "Add Option",
+  "optionName": "Option Name",
+  "priceAdjustment": "Price Adjustment",
+  "noModifiers": "No modifiers",
+
+  "kitchenDisplay": "Kitchen Display",
+  "noFiredItems": "No fired items",
+
+  "notifications": "Notifications",
+  "pendingCustomerOrders": "Pending Customer Orders",
+  "noNotifications": "No notifications",
+
+  "reservationsTitle": "Reservations",
+  "comingSoon": "Coming soon",
+
+  "floorEditor": "Floor Plan Editor",
+  "phoneEditorDisabled": "Please use a tablet or desktop to edit the floor plan.",
+
+  "connectionTitle": "Connection",
+  "mainPos": "Main POS (Server)",
+  "commandePos": "Commande POS (Client)",
+  "startServer": "Start Server",
+  "serverRunning": "Server running on {ip}:{port}",
+  "@serverRunning": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      },
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "connect": "Connect",
+  "connecting": "Connecting…",
+  "connectionFailed": "Cannot reach server. Ensure both devices are on the same network and the IP is correct.",
+  "help": "Help",
+  "connectionHelp": "1. Ensure Main POS firewall allows port 8080.\n2. Verify that the phone/tablet Wi‑Fi is connected to the same router.\n3. Use the IP shown on the Main POS screen.",
+  "demoMode": "Use Demo Mode",
+
+  "yes": "Yes",
+  "no": "No",
+  "ok": "OK",
+  "error": "Error",
+  "success": "Success"
+}

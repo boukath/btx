@@ -1,0 +1,542 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for French (`fr`).
+class AppLocalizationsFr extends AppLocalizations {
+  AppLocalizationsFr([String locale = 'fr']) : super(locale);
+
+  @override
+  String get appName => 'Boitex POS';
+
+  @override
+  String get loginTitle => 'Restaurant POS';
+
+  @override
+  String get restaurantIdLabel => 'ID Restaurant';
+
+  @override
+  String get usernameLabel => 'Nom d\'utilisateur';
+
+  @override
+  String get passwordLabel => 'Mot de passe';
+
+  @override
+  String get rememberMe => 'Se souvenir de moi';
+
+  @override
+  String get forgotPin => 'Code PIN oublié ?';
+
+  @override
+  String get signIn => 'Se connecter';
+
+  @override
+  String get invalidCredentials => 'Identifiants invalides';
+
+  @override
+  String get fieldRequired => 'Requis';
+
+  @override
+  String get contactAdmin => 'Contacter l\'administrateur';
+
+  @override
+  String get floorPlan => 'Plan de salle';
+
+  @override
+  String get orders => 'Commandes';
+
+  @override
+  String get payments => 'Paiements';
+
+  @override
+  String get kitchen => 'Cuisine';
+
+  @override
+  String get dashboard => 'Tableau de bord';
+
+  @override
+  String get settings => 'Paramètres';
+
+  @override
+  String get myOrders => 'Mes commandes';
+
+  @override
+  String get all => 'Tout';
+
+  @override
+  String get available => 'Disponible';
+
+  @override
+  String get occupied => 'Occupé';
+
+  @override
+  String get dirty => 'Sale';
+
+  @override
+  String get reserved => 'Réservé';
+
+  @override
+  String get paying => 'En paiement';
+
+  @override
+  String get searchTables => 'Rechercher tables ou clients…';
+
+  @override
+  String get addTable => 'Ajouter table';
+
+  @override
+  String get tableNumber => 'N° de table';
+
+  @override
+  String get seats => 'places';
+
+  @override
+  String get table => 'Table';
+
+  @override
+  String get openTable => 'Ouvrir table';
+
+  @override
+  String get markOccupied => 'Marquer comme occupé';
+
+  @override
+  String get markDirty => 'Marquer comme sale';
+
+  @override
+  String get markAvailable => 'Marquer comme disponible';
+
+  @override
+  String get reserveTable => 'Réserver table';
+
+  @override
+  String get transferTable => 'Transférer table';
+
+  @override
+  String get splitTable => 'Diviser table';
+
+  @override
+  String get mergeTables => 'Fusionner tables';
+
+  @override
+  String get changeSeats => 'Changer places';
+
+  @override
+  String get assignServer => 'Assigner serveur';
+
+  @override
+  String get printBill => 'Imprimer l\'addition';
+
+  @override
+  String get closeTable => 'Fermer table';
+
+  @override
+  String get deleteTable => 'Supprimer table';
+
+  @override
+  String get qrCode => 'Code QR';
+
+  @override
+  String get copyUrl => 'Copier l\'URL';
+
+  @override
+  String get editTable => 'Modifier table';
+
+  @override
+  String get addNewTable => 'Ajouter nouvelle table';
+
+  @override
+  String get tableNumberHint => 'ex: T5';
+
+  @override
+  String get numberOfSeats => 'Nombre de places';
+
+  @override
+  String get cancel => 'Annuler';
+
+  @override
+  String get confirm => 'Confirmer';
+
+  @override
+  String get delete => 'Supprimer';
+
+  @override
+  String orderForTable(String tableNumber) {
+    return 'Commande – Table $tableNumber';
+  }
+
+  @override
+  String get menu => 'Menu';
+
+  @override
+  String get order => 'Commande';
+
+  @override
+  String get seat => 'Place';
+
+  @override
+  String get course => 'Service';
+
+  @override
+  String get appetizer => 'Entrée';
+
+  @override
+  String get main => 'Plat';
+
+  @override
+  String get dessert => 'Dessert';
+
+  @override
+  String get drinks => 'Boissons';
+
+  @override
+  String get specialInstructions => 'Instructions spéciales';
+
+  @override
+  String get addToOrder => 'Ajouter à la commande';
+
+  @override
+  String get noOrderYet => 'Aucune commande. Ajoutez des articles du menu.';
+
+  @override
+  String get splitAndPay => 'Partager & Payer';
+
+  @override
+  String get sendToKitchen => 'Envoyer en cuisine';
+
+  @override
+  String get fireAppetizers => 'Lancer Entrées';
+
+  @override
+  String get fireMains => 'Lancer Plats';
+
+  @override
+  String get fireDesserts => 'Lancer Desserts';
+
+  @override
+  String get fired => 'Lancé';
+
+  @override
+  String courseFired(String course) {
+    return '$course lancé !';
+  }
+
+  @override
+  String get sendToCashier => 'Envoyer à la caisse';
+
+  @override
+  String get pendingCustomerOrder =>
+      'Commande client en attente – Vérifier et Confirmer';
+
+  @override
+  String get confirmOrder => 'Confirmer la commande';
+
+  @override
+  String get modifiers => 'Modificateurs';
+
+  @override
+  String get required => 'Requis';
+
+  @override
+  String get selectOption => 'Sélectionnez une option';
+
+  @override
+  String get splitCheck => 'Partager l\'addition';
+
+  @override
+  String get splitBySeat => 'Par place';
+
+  @override
+  String get customSplit => 'Partage personnalisé';
+
+  @override
+  String get equalSplit => 'Partage égal';
+
+  @override
+  String get numberOfGuests => 'Nombre de clients';
+
+  @override
+  String get createChecks => 'Créer les additions';
+
+  @override
+  String get check => 'Addition';
+
+  @override
+  String get subtotal => 'Sous-total';
+
+  @override
+  String get tip => 'Pourboire';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get pay => 'Payer';
+
+  @override
+  String confirmPayment(String amount) {
+    return 'Confirmer le paiement de $amount ?';
+  }
+
+  @override
+  String get paymentSuccessful => 'Paiement réussi';
+
+  @override
+  String get noChecksCreated =>
+      'Aucune addition créée. Partagez d\'abord la commande.';
+
+  @override
+  String get paymentProcessedMainOnly =>
+      'Le paiement ne peut être traité que sur le POS principal';
+
+  @override
+  String get dashboardTitle => 'Tableau de bord';
+
+  @override
+  String get overview => 'Vue d\'ensemble';
+
+  @override
+  String get todayRevenue => 'Chiffre d\'affaires';
+
+  @override
+  String get activeOrders => 'Commandes actives';
+
+  @override
+  String get occupancyRate => 'Taux d\'occupation';
+
+  @override
+  String get pendingPayments => 'Paiements en attente';
+
+  @override
+  String get quickActions => 'Actions rapides';
+
+  @override
+  String get newOrder => 'Nouvelle commande';
+
+  @override
+  String get manageTables => 'Gérer les tables';
+
+  @override
+  String get takePayment => 'Prendre paiement';
+
+  @override
+  String get reservations => 'Réservations';
+
+  @override
+  String get printReports => 'Imprimer rapports';
+
+  @override
+  String get liveFloorStatus => 'Statut de la salle';
+
+  @override
+  String get activeOrdersFeed => 'Commandes actives';
+
+  @override
+  String get noOrders => 'Aucune commande active';
+
+  @override
+  String get dining => 'En cours';
+
+  @override
+  String get ordering => 'Commande';
+
+  @override
+  String get seated => 'Installé';
+
+  @override
+  String minutesShort(String minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String get settingsTitle => 'Paramètres';
+
+  @override
+  String get restaurantInfo => 'Infos restaurant';
+
+  @override
+  String get restaurantName => 'Nom du restaurant';
+
+  @override
+  String get currency => 'Devise';
+
+  @override
+  String get manageUsers => 'Gérer les utilisateurs';
+
+  @override
+  String get manageMenu => 'Gérer le menu';
+
+  @override
+  String get editFloorPlan => 'Modifier plan de salle';
+
+  @override
+  String get logout => 'Déconnexion';
+
+  @override
+  String get profile => 'Profil';
+
+  @override
+  String get userManagement => 'Gestion utilisateurs';
+
+  @override
+  String get addUser => 'Ajouter utilisateur';
+
+  @override
+  String get editUser => 'Modifier utilisateur';
+
+  @override
+  String get fullName => 'Nom complet';
+
+  @override
+  String get role => 'Rôle';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
+  String get waiter => 'Serveur';
+
+  @override
+  String get isActive => 'Est actif';
+
+  @override
+  String get active => 'Actif';
+
+  @override
+  String get inactive => 'Inactif';
+
+  @override
+  String get save => 'Enregistrer';
+
+  @override
+  String get menuManagement => 'Gestion du menu';
+
+  @override
+  String get addItem => 'Ajouter article';
+
+  @override
+  String get editItem => 'Modifier article';
+
+  @override
+  String get itemName => 'Nom de l\'article';
+
+  @override
+  String get category => 'Catégorie';
+
+  @override
+  String get price => 'Prix';
+
+  @override
+  String get modifierGroups => 'Groupes de modificateurs';
+
+  @override
+  String get addModifierGroup => 'Ajouter groupe';
+
+  @override
+  String get groupName => 'Nom du groupe';
+
+  @override
+  String get isRequired => 'Requis';
+
+  @override
+  String get minSelection => 'Sél. Min';
+
+  @override
+  String get maxSelection => 'Sél. Max';
+
+  @override
+  String get options => 'Options';
+
+  @override
+  String get addOption => 'Ajouter option';
+
+  @override
+  String get optionName => 'Nom de l\'option';
+
+  @override
+  String get priceAdjustment => 'Ajustement prix';
+
+  @override
+  String get noModifiers => 'Aucun modificateur';
+
+  @override
+  String get kitchenDisplay => 'Écran cuisine';
+
+  @override
+  String get noFiredItems => 'Aucun article lancé';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get pendingCustomerOrders => 'Commandes clients en attente';
+
+  @override
+  String get noNotifications => 'Aucune notification';
+
+  @override
+  String get reservationsTitle => 'Réservations';
+
+  @override
+  String get comingSoon => 'Bientôt disponible';
+
+  @override
+  String get floorEditor => 'Éditeur de plan';
+
+  @override
+  String get phoneEditorDisabled =>
+      'Utilisez une tablette ou un ordinateur pour modifier le plan.';
+
+  @override
+  String get connectionTitle => 'Connexion';
+
+  @override
+  String get mainPos => 'POS Principal (Serveur)';
+
+  @override
+  String get commandePos => 'POS Commande (Client)';
+
+  @override
+  String get startServer => 'Démarrer Serveur';
+
+  @override
+  String serverRunning(String ip, String port) {
+    return 'Serveur actif sur $ip:$port';
+  }
+
+  @override
+  String get connect => 'Connecter';
+
+  @override
+  String get connecting => 'Connexion…';
+
+  @override
+  String get connectionFailed =>
+      'Serveur injoignable. Vérifiez le réseau et l\'IP.';
+
+  @override
+  String get help => 'Aide';
+
+  @override
+  String get connectionHelp =>
+      '1. Autorisez le port 8080 sur le POS principal.\n2. Connectez les appareils au même Wi-Fi.\n3. Utilisez l\'IP affichée sur le POS principal.';
+
+  @override
+  String get demoMode => 'Mode Démo';
+
+  @override
+  String get yes => 'Oui';
+
+  @override
+  String get no => 'Non';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get error => 'Erreur';
+
+  @override
+  String get success => 'Succès';
+}

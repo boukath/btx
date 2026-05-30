@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:boitex_pos/src/features/connection/providers/connection_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class ModeSelectionScreen extends ConsumerStatefulWidget {
   const ModeSelectionScreen({super.key});
@@ -18,6 +19,7 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
   @override
   Widget build(BuildContext context) {
     final conn = ref.watch(connectionProvider);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
@@ -35,21 +37,21 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
             children: [
               const Icon(Icons.point_of_sale_rounded, size: 80, color: AppTheme.primaryBlue),
               const SizedBox(height: 24),
-              const Text('BOITEX POS', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 2)),
+              Text(l10n.appName.toUpperCase(), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 2)),
               const Text('Unified Restaurant Management', style: TextStyle(color: AppTheme.textSecondary)),
               const SizedBox(height: 48),
               
               if (conn.mode == null) ...[
                 _buildModeButton(
-                  title: 'MAIN POS (SERVER)',
+                  title: l10n.mainPos.toUpperCase(),
                   subtitle: 'This terminal will host the database',
                   icon: Icons.storage_rounded,
                   color: AppTheme.primaryBlue,
-                  onTap: () => _showStartServerDialog(),
+                  onTap: () => _showStartServerDialog(l10n),
                 ),
                 const SizedBox(height: 16),
                 _buildModeButton(
-                  title: 'WAITER TERMINAL',
+                  title: l10n.commandePos.toUpperCase(),
                   subtitle: 'Connect to a Main POS terminal',
                   icon: Icons.tablet_android_rounded,
                   color: AppTheme.secondaryRed,
@@ -69,7 +71,7 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                 if (conn.connectionError != null)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
-                    child: Text(conn.connectionError!, style: const TextStyle(color: Colors.red, fontSize: 12)),
+                    child: Text(l10n.connectionFailed, style: const TextStyle(color: Colors.red, fontSize: 12)),
                   ),
                 SizedBox(
                   width: double.infinity,
@@ -82,12 +84,12 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
                       );
                       if (success) context.go('/main');
                     },
-                    child: const Text('CONNECT'),
+                    child: Text(l10n.connect.toUpperCase()),
                   ),
                 ),
                 TextButton(
                   onPressed: () => ref.read(connectionProvider.notifier).disconnect(),
-                  child: const Text('BACK'),
+                  child: Text(l10n.cancel.toUpperCase()),
                 ),
               ],
             ],
@@ -134,11 +136,11 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
     );
   }
 
-  void _showStartServerDialog() {
+  void _showStartServerDialog(AppLocalizations l10n) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Start Main POS Server'),
+        title: Text(l10n.startServer),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -155,14 +157,14 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('CANCEL')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel.toUpperCase())),
           FilledButton(
             onPressed: () {
               ref.read(connectionProvider.notifier).startServer(int.parse(_portController.text));
               Navigator.pop(context);
               context.go('/main');
             },
-            child: const Text('START SERVER'),
+            child: Text(l10n.startServer.toUpperCase()),
           ),
         ],
       ),

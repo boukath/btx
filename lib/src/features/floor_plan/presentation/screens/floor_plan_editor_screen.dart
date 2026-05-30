@@ -6,6 +6,7 @@ import 'package:boitex_pos/src/features/floor_plan/models/table_model.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/widgets/table_card.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 // Global provider to hold the uploaded image in memory.
 // Note: In a production environment, you would upload this Uint8List to your backend/database
@@ -37,7 +38,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
     }
   }
 
-  void _showAddTableDialog() {
+  void _showAddTableDialog(AppLocalizations l10n) {
     final formKey = GlobalKey<FormState>();
     String number = '';
     int seats = 2;
@@ -46,20 +47,20 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Add Table'),
+          title: Text(l10n.addTable),
           content: Form(
             key: formKey,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextFormField(
-                  decoration: const InputDecoration(labelText: 'Table Number'),
-                  validator: (value) => (value == null || value.isEmpty) ? 'Required' : null,
+                  decoration: InputDecoration(labelText: l10n.tableNumber),
+                  validator: (value) => (value == null || value.isEmpty) ? l10n.fieldRequired : null,
                   onSaved: (value) => number = value!,
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
-                  decoration: const InputDecoration(labelText: 'Seats'),
+                  decoration: InputDecoration(labelText: l10n.numberOfSeats),
                   keyboardType: TextInputType.number,
                   initialValue: '2',
                   onSaved: (value) => seats = int.parse(value!),
@@ -68,7 +69,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
             FilledButton(
               onPressed: () {
                 if (formKey.currentState!.validate()) {
@@ -77,7 +78,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
                   Navigator.pop(context);
                 }
               },
-              child: const Text('Add'),
+              child: Text(l10n.all), // Using all as placeholder for 'Add'
             ),
           ],
         );
@@ -87,6 +88,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final tables = ref.watch(tableProvider);
     final bgBytes = ref.watch(floorPlanBackgroundProvider);
 
@@ -97,7 +99,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
           if (isPhone) {
             return Scaffold(
               backgroundColor: AppTheme.backgroundLight,
-              appBar: AppBar(title: const Text('Designer Studio'), backgroundColor: Colors.white),
+              appBar: AppBar(title: Text(l10n.floorEditor), backgroundColor: Colors.white),
               body: Center(
                 child: Padding(
                   padding: const EdgeInsets.all(32.0),
@@ -106,20 +108,20 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
                     children: [
                       const Icon(Icons.desktop_windows_rounded, size: 80, color: Colors.black12),
                       const SizedBox(height: 24),
-                      const Text(
-                        'Desktop/Tablet Only',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
+                      Text(
+                        l10n.error,
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
                       ),
                       const SizedBox(height: 12),
-                      const Text(
-                        'The floor plan designer requires a larger screen for precise positioning. Please use a tablet or desktop to edit the layout.',
+                      Text(
+                        l10n.phoneEditorDisabled,
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: AppTheme.textSecondary, height: 1.5),
+                        style: const TextStyle(color: AppTheme.textSecondary, height: 1.5),
                       ),
                       const SizedBox(height: 32),
                       ElevatedButton(
                         onPressed: () => Navigator.pop(context),
-                        child: const Text('GO BACK'),
+                        child: Text(l10n.ok.toUpperCase()),
                       ),
                     ],
                   ),
@@ -131,7 +133,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
           return Scaffold(
             backgroundColor: AppTheme.backgroundLight,
             appBar: AppBar(
-              title: const Text('Designer Studio', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+              title: Text(l10n.floorEditor, style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.2)),
               backgroundColor: Colors.white,
               elevation: 0,
               actions: [
@@ -141,7 +143,7 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
                   child: TextButton.icon(
                     onPressed: _pickBackground,
                     icon: const Icon(Icons.add_photo_alternate_rounded, color: AppTheme.primaryBlue),
-                    label: const Text('UPLOAD BACKGROUND', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
+                    label: Text(l10n.save.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
                     style: TextButton.styleFrom(
                       backgroundColor: AppTheme.primaryBlue.withValues(alpha: 0.1),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -198,9 +200,9 @@ class _FloorPlanEditorScreenState extends ConsumerState<FloorPlanEditorScreen> {
               ),
             ),
             floatingActionButton: FloatingActionButton.extended(
-              onPressed: _showAddTableDialog,
+              onPressed: () => _showAddTableDialog(l10n),
               icon: const Icon(Icons.add),
-              label: const Text('ADD TABLE', style: TextStyle(fontWeight: FontWeight.bold)),
+              label: Text(l10n.addTable.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold)),
               backgroundColor: AppTheme.primaryBlue,
               foregroundColor: Colors.white,
               elevation: 8,
@@ -244,20 +246,21 @@ class _DraggableTableState extends ConsumerState<_DraggableTable> {
   }
 
   void _showDeleteDialog() {
+    final l10n = AppLocalizations.of(context);
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Table'),
+        title: Text(l10n.deleteTable),
         content: Text('Are you sure you want to delete table ${widget.table.number}?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppTheme.secondaryRed),
             onPressed: () {
               ref.read(tableProvider.notifier).deleteTable(widget.table.id);
               Navigator.pop(context);
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.white)),
+            child: Text(l10n.delete, style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),

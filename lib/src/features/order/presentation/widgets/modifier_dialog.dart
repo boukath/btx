@@ -1,10 +1,12 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:boitex_pos/src/features/menu/models/menu_item.dart';
 import 'package:boitex_pos/src/features/menu/models/modifier_group.dart';
 import 'package:boitex_pos/src/features/menu/models/modifier_option.dart';
 import 'package:boitex_pos/src/features/order/models/order.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class ModifierDialog extends StatefulWidget {
   final MenuItem item;
@@ -57,8 +59,17 @@ class _ModifierDialogState extends State<ModifierDialog> {
     });
   }
 
+  String _getCourseDisplayName(Course course, AppLocalizations l10n) {
+    switch (course) {
+      case Course.appetizer: return l10n.appetizer;
+      case Course.main: return l10n.main;
+      case Course.dessert: return l10n.dessert;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final screenWidth = MediaQuery.of(context).size.width;
     final isPhone = screenWidth < 600;
 
@@ -99,9 +110,9 @@ class _ModifierDialogState extends State<ModifierDialog> {
                 children: [
                   DropdownButtonFormField<Course>(
                     value: _selectedCourse,
-                    decoration: const InputDecoration(labelText: 'Course'),
+                    decoration: InputDecoration(labelText: l10n.course),
                     items: Course.values
-                        .map((c) => DropdownMenuItem(value: c, child: Text(c.displayName)))
+                        .map((c) => DropdownMenuItem(value: c, child: Text(_getCourseDisplayName(c, l10n))))
                         .toList(),
                     onChanged: (v) => setState(() => _selectedCourse = v!),
                   ),
@@ -117,8 +128,9 @@ class _ModifierDialogState extends State<ModifierDialog> {
                         runSpacing: 8,
                         children: group.options.map((opt) {
                           final isSelected = (_selections[group.id] ?? []).contains(opt);
+                          final priceLabel = opt.priceAdjustment > 0 ? ' (+${CurrencyFormatter.format(opt.priceAdjustment)})' : '';
                           return ChoiceChip(
-                            label: Text(opt.name),
+                            label: Text('${opt.name}$priceLabel'),
                             selected: isSelected,
                             onSelected: (_) => _toggleOption(group, opt),
                             padding: isPhone ? const EdgeInsets.symmetric(horizontal: 12, vertical: 8) : null,
@@ -130,7 +142,7 @@ class _ModifierDialogState extends State<ModifierDialog> {
                   )),
                   TextField(
                     controller: _notesController,
-                    decoration: const InputDecoration(labelText: 'Special Notes'),
+                    decoration: InputDecoration(labelText: l10n.specialInstructions),
                     maxLines: 2,
                   ),
                   const SizedBox(height: 100), // Space for bottom button
@@ -151,7 +163,7 @@ class _ModifierDialogState extends State<ModifierDialog> {
                     widget.onAdd(choices, _selectedCourse, _notesController.text.isNotEmpty ? _notesController.text : null);
                     Navigator.pop(context);
                   },
-                  child: const Text('ADD TO ORDER'),
+                  child: Text(l10n.addToOrder.toUpperCase()),
                 ),
               ),
             ),

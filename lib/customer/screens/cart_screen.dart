@@ -60,7 +60,7 @@ class CartScreen extends ConsumerWidget {
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Text('\$${item.totalPrice.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold)),
+                            Text('\\$${item.totalPrice.toStringAsFixed(2)}', style: const TextStyle(fontWeight: FontWeight.bold)),
                             IconButton(onPressed: () => onRemove(index), icon: const Icon(Icons.remove_circle_outline, color: AppTheme.secondaryRed)),
                           ],
                         ),
@@ -80,7 +80,7 @@ class CartScreen extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('TOTAL', style: TextStyle(fontWeight: FontWeight.bold)),
-                      Text('\$${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
+                      Text('\\$${total.toStringAsFixed(2)}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.primaryBlue)),
                     ],
                   ),
                   const SizedBox(height: 24),

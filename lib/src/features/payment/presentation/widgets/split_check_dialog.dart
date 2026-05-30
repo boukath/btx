@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter/services.dart';
 import 'package:boitex_pos/src/features/order/models/order.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class SplitCheckDialog extends StatefulWidget {
   final Order order;
@@ -26,56 +28,58 @@ class _SplitCheckDialogState extends State<SplitCheckDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return AlertDialog(
-      title: Text(_isCustomSplit ? 'Custom Split' : 'Split Bill'),
+      title: Text(_isCustomSplit ? l10n.customSplit : l10n.splitCheck),
       content: SizedBox(
         width: 500,
-        child: _isCustomSplit ? _buildCustomSplit() : _buildEqualSplit(),
+        child: _isCustomSplit ? _buildCustomSplit(l10n) : _buildEqualSplit(l10n),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         if (!_isCustomSplit)
           TextButton(
             onPressed: () => setState(() => _isCustomSplit = true),
-            child: const Text('Custom Split'),
+            child: Text(l10n.customSplit),
           ),
         FilledButton(
           onPressed: _handleSplit,
-          child: const Text('Split & Pay'),
+          child: Text(l10n.splitAndPay),
         ),
       ],
     );
   }
 
-  Widget _buildEqualSplit() {
+  Widget _buildEqualSplit(AppLocalizations l10n) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Text('Enter the number of guests to split the bill equally:'),
+        Text(l10n.numberOfGuests), // Simple placeholder for explanation
         const SizedBox(height: 24),
         TextField(
           controller: _guestCountController,
-          decoration: const InputDecoration(
-            labelText: 'Number of Guests',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.people_rounded),
+          decoration: InputDecoration(
+            labelText: l10n.numberOfGuests,
+            border: const OutlineInputBorder(),
+            prefixIcon: const Icon(Icons.people_rounded),
           ),
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         const SizedBox(height: 16),
         Text(
-          'Total: \$${widget.order.total.toStringAsFixed(2)}',
+          '${l10n.total}: ${CurrencyFormatter.format(widget.order.total)}',
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
         ),
       ],
     );
   }
 
-  Widget _buildCustomSplit() {
+  Widget _buildCustomSplit(AppLocalizations l10n) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -90,7 +94,7 @@ class _SplitCheckDialogState extends State<SplitCheckDialog> {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8.0),
                       child: ChoiceChip(
-                        label: Text('Check ${index + 1}'),
+                        label: Text('${l10n.check} ${index + 1}'),
                         selected: isSelected,
                         onSelected: (_) => setState(() => _activeGroupIndex = index),
                       ),
@@ -119,7 +123,7 @@ class _SplitCheckDialogState extends State<SplitCheckDialog> {
               
               return CheckboxListTile(
                 title: Text(item.item.name),
-                subtitle: Text('\$${item.totalPrice.toStringAsFixed(2)}'),
+                subtitle: Text(CurrencyFormatter.format(item.totalPrice)),
                 value: currentGroup == _activeGroupIndex,
                 onChanged: (val) {
                   setState(() {

@@ -40,7 +40,7 @@ class CustomerWebSocketNotifier extends StateNotifier<CustomerWebSocketState> {
 
   void _connect() {
     final host = html.window.location.hostname;
-    final url = 'ws://$host:8080/ws';
+    final url = 'ws://DZDhost:8080/ws';
     
     _socket = html.WebSocket(url);
     

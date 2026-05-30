@@ -7,6 +7,7 @@ import 'package:boitex_pos/src/features/floor_plan/presentation/screens/waiter_f
 import 'package:boitex_pos/src/features/order/presentation/screens/waiter_my_orders_screen.dart';
 import 'package:boitex_pos/src/features/kitchen/presentation/screens/waiter_kitchen_screen.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class WaiterShell extends ConsumerStatefulWidget {
   const WaiterShell({super.key});
@@ -24,14 +25,15 @@ class _WaiterShellState extends ConsumerState<WaiterShell> {
     const WaiterKitchenScreen(),
   ];
 
-  final List<_NavItemData> _navItems = [
-    _NavItemData(Icons.table_bar_rounded, 'Tables'),
-    _NavItemData(Icons.list_alt_rounded, 'My Orders'),
-    _NavItemData(Icons.soup_kitchen_rounded, 'Kitchen'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final navItems = [
+      _NavItemData(Icons.table_bar_rounded, l10n.floorPlan),
+      _NavItemData(Icons.list_alt_rounded, l10n.myOrders),
+      _NavItemData(Icons.soup_kitchen_rounded, l10n.kitchen),
+    ];
+
     return LayoutBuilder(
       builder: (context, constraints) {
         final isPhone = constraints.maxWidth < 600;
@@ -40,7 +42,7 @@ class _WaiterShellState extends ConsumerState<WaiterShell> {
           backgroundColor: AppTheme.backgroundLight,
           extendBody: true,
           appBar: _CustomOdooAppBar(
-            title: _navItems[_currentIndex].label.toUpperCase(),
+            title: navItems[_currentIndex].label.toUpperCase(),
             isPhone: isPhone,
           ),
           body: IndexedStack(
@@ -48,7 +50,7 @@ class _WaiterShellState extends ConsumerState<WaiterShell> {
             children: _screens,
           ),
           bottomNavigationBar: _OdooFloatingNavBar(
-            items: _navItems,
+            items: navItems,
             currentIndex: _currentIndex,
             isPhone: isPhone,
             onTap: (index) {

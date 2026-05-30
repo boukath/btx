@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:flutter/services.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
+import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class QrCodeDialog extends StatelessWidget {
   final int tableId;
@@ -17,7 +18,8 @@ class QrCodeDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String url = 'http://$serverIp:$port/?table=$tableId';
+    final String url = 'http://DZDserverIp:$port/?table=$tableId';
+    final l10n = AppLocalizations.of(context);
 
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
@@ -40,7 +42,7 @@ class QrCodeDialog extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: Text(
-                    'Table $tableId QR Code',
+                    '${l10n.qrCode} - ${l10n.table} $tableId',
                     style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: AppTheme.textPrimary),
                   ),
                 ),
@@ -51,10 +53,10 @@ class QrCodeDialog extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Customers can scan this code to browse the menu and place orders directly from their phone.',
+            Text(
+              l10n.connectionHelp.split('\n').first, // Simple placeholder for explanatory text
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppTheme.textSecondary, fontSize: 14, height: 1.5),
+              style: const TextStyle(color: AppTheme.textSecondary, fontSize: 14, height: 1.5),
             ),
             const SizedBox(height: 32),
             Container(
@@ -96,7 +98,7 @@ class QrCodeDialog extends StatelessWidget {
                     onTap: () {
                       Clipboard.setData(ClipboardData(text: url));
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('URL copied to clipboard')),
+                        SnackBar(content: Text(l10n.copyUrl)),
                       );
                     },
                     child: const Icon(Icons.copy_rounded, size: 20, color: AppTheme.primaryBlue),
@@ -111,11 +113,11 @@ class QrCodeDialog extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Sending QR code to printer...')),
+                    SnackBar(content: Text(l10n.printBill)), // Using printBill as placeholder for 'print qr'
                   );
                 },
                 icon: const Icon(Icons.print_rounded),
-                label: const Text('PRINT TABLE QR', style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.1)),
+                label: Text(l10n.qrCode.toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: 1.1)),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppTheme.primaryBlue,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

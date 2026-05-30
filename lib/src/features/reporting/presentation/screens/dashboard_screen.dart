@@ -33,17 +33,17 @@ class DashboardScreen extends ConsumerWidget {
               if (isPhone)
                 Column(
                   children: [
-                    _SummaryCard(title: 'DAILY SALES', value: '\$${todaySales.toStringAsFixed(2)}', icon: Icons.insights_rounded, color: AppTheme.primaryBlue, isPhone: true),
+                    _SummaryCard(title: 'DAILY SALES', value: '\\$${todaySales.toStringAsFixed(2)}', icon: Icons.insights_rounded, color: AppTheme.primaryBlue, isPhone: true),
                     const SizedBox(height: 12),
-                    _SummaryCard(title: 'AVG TICKET', value: '\$${(todayTrans.isEmpty ? 0 : todaySales / todayTrans.length).toStringAsFixed(2)}', icon: Icons.analytics_rounded, color: AppTheme.tertiaryGold, isPhone: true),
+                    _SummaryCard(title: 'AVG TICKET', value: '\\$${(todayTrans.isEmpty ? 0 : todaySales / todayTrans.length).toStringAsFixed(2)}', icon: Icons.analytics_rounded, color: AppTheme.tertiaryGold, isPhone: true),
                   ],
                 )
               else
                 Row(
                   children: [
-                    Expanded(child: _SummaryCard(title: 'DAILY SALES', value: '\$${todaySales.toStringAsFixed(2)}', icon: Icons.insights_rounded, color: AppTheme.primaryBlue, isPhone: false)),
+                    Expanded(child: _SummaryCard(title: 'DAILY SALES', value: '\\$${todaySales.toStringAsFixed(2)}', icon: Icons.insights_rounded, color: AppTheme.primaryBlue, isPhone: false)),
                     const SizedBox(width: 16),
-                    Expanded(child: _SummaryCard(title: 'AVG TICKET', value: '\$${(todayTrans.isEmpty ? 0 : todaySales / todayTrans.length).toStringAsFixed(2)}', icon: Icons.analytics_rounded, color: AppTheme.tertiaryGold, isPhone: false)),
+                    Expanded(child: _SummaryCard(title: 'AVG TICKET', value: '\\$${(todayTrans.isEmpty ? 0 : todaySales / todayTrans.length).toStringAsFixed(2)}', icon: Icons.analytics_rounded, color: AppTheme.tertiaryGold, isPhone: false)),
                   ],
                 ),
               
