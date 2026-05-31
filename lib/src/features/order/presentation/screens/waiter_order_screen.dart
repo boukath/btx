@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:boitex_pos/src/core/utils/currency_formatter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:boitex_pos/src/features/floor_plan/models/table_model.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
 import 'package:boitex_pos/src/features/menu/providers/menu_provider.dart';
@@ -33,8 +32,49 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
     super.dispose();
   }
 
+  void _listenForOrderReady() {
+    ref.listen<Map<int, Order>>(orderProvider, (previous, next) {
+      final oldOrder = previous?[widget.tableId];
+      final newOrder = next[widget.tableId];
+      if (oldOrder == null || newOrder == null) return;
+
+      if (!oldOrder.isAllReady && newOrder.isAllReady) {
+        _showReadyNotification(AppLocalizations.of(context).orderReady);
+      }
+
+      // Check for individual item readiness
+      for (int i = 0; i < newOrder.items.length; i++) {
+        final newItem = newOrder.items[i];
+        final oldItem = i < oldOrder.items.length ? oldOrder.items[i] : null;
+
+        if (newItem.status == OrderItemStatus.ready && (oldItem == null || oldItem.status != OrderItemStatus.ready)) {
+          final l10n = AppLocalizations.of(context);
+          _showReadyNotification(l10n.itemReadyNotification(newItem.item.name, widget.tableId.toString()));
+        }
+      }
+    });
+  }
+
+  void _showReadyNotification(String message) {
+    ScaffoldMessenger.of(context).hideCurrentMaterialBanner();
+    ScaffoldMessenger.of(context).showMaterialBanner(
+      MaterialBanner(
+        content: Text(message),
+        leading: const Icon(Icons.restaurant_rounded, color: AppTheme.tertiaryGold),
+        backgroundColor: Colors.white,
+        actions: [
+          TextButton(
+            onPressed: () => ScaffoldMessenger.of(context).hideCurrentMaterialBanner(),
+            child: Text(AppLocalizations.of(context).ok.toUpperCase()),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    _listenForOrderReady();
     final l10n = AppLocalizations.of(context);
     final tables = ref.watch(tableProvider);
     final table = tables.firstWhere((t) => t.id == widget.tableId);
@@ -236,6 +276,25 @@ class _WaiterOrderScreenState extends ConsumerState<WaiterOrderScreen> {
                     ),
                     const SizedBox(width: 12),
                     Expanded(child: Text(item.item.name, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14))),
+                    if (item.status == OrderItemStatus.ready)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8.0),
+                        child: TextButton(
+                          onPressed: () {
+                            HapticFeedback.lightImpact();
+                            SyncService.markItemServed(ref, widget.tableId, index);
+                          },
+                          style: TextButton.styleFrom(
+                            backgroundColor: AppTheme.successGreen.withValues(alpha: 0.1),
+                            foregroundColor: AppTheme.successGreen,
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            minimumSize: Size.zero,
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          child: Text(l10n.markItemServed.toUpperCase(), style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold)),
+                        ),
+                      ),
                     _StatusDot(status: item.status),
                     const SizedBox(width: 12),
                     Text(CurrencyFormatter.format(item.totalPrice), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),

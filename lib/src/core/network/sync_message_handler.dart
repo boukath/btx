@@ -1,5 +1,7 @@
 import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:boitex_pos/src/core/auth/models/user.dart';
+import 'package:boitex_pos/src/core/auth/providers/user_provider.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
 import 'package:boitex_pos/src/features/order/providers/order_provider.dart';
 import 'package:boitex_pos/src/features/menu/providers/menu_provider.dart';
@@ -17,6 +19,7 @@ class SyncMessageHandler {
         final tablesData = payload['tables'] as List;
         final ordersData = payload['orders'] as Map<String, dynamic>;
         final menuData = payload['menu'] as List;
+        final usersData = payload['users'] as List?;
 
         container.read(tableProvider.notifier).setTables(
           tablesData.map((t) => TableModel(
@@ -35,6 +38,12 @@ class SyncMessageHandler {
         container.read(menuProvider.notifier).setMenu(
           menuData.map((m) => MenuItem.fromMap(m)).toList()
         );
+
+        if (usersData != null) {
+          container.read(userProvider.notifier).setUsers(
+            usersData.map((u) => User.fromMap(u)).toList()
+          );
+        }
 
         ordersData.forEach((tableIdStr, orderMap) {
           final tableId = int.parse(tableIdStr);
@@ -72,6 +81,13 @@ class SyncMessageHandler {
         container.read(orderProvider.notifier).confirmCustomerOrders(tableId);
         container.read(tableProvider.notifier).setPendingCustomerOrder(tableId, false);
         break;
+
+      case 'users_updated':
+        final usersData = payload as List;
+        container.read(userProvider.notifier).setUsers(
+          usersData.map((u) => User.fromMap(u)).toList()
+        );
+        break;
     }
   }
 
@@ -84,6 +100,7 @@ class SyncMessageHandler {
         final tables = container.read(tableProvider);
         final orders = container.read(orderProvider);
         final menu = container.read(menuProvider);
+        final users = container.read(userProvider);
 
         final syncMsg = {
           'type': 'full_sync',
@@ -91,6 +108,7 @@ class SyncMessageHandler {
             'tables': tables.map((t) => t.toMap()).toList(),
             'orders': orders.map((k, v) => MapEntry(k.toString(), v.toMap())),
             'menu': menu.map((m) => m.toMap()).toList(),
+            'users': users.map((u) => u.toMap()).toList(),
           }
         };
         sendTo(sender, syncMsg);

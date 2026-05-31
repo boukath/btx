@@ -336,9 +336,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get currency => 'Devise';
 
   @override
-  String get manageUsers => 'Gérer les utilisateurs';
-
-  @override
   String get manageMenu => 'Gérer le menu';
 
   @override
@@ -354,10 +351,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get userManagement => 'Gestion utilisateurs';
 
   @override
-  String get addUser => 'Ajouter utilisateur';
+  String get manageUsers => 'Gérer les utilisateurs';
 
   @override
-  String get editUser => 'Modifier utilisateur';
+  String get addUser => 'Ajouter un utilisateur';
+
+  @override
+  String get editUser => 'Modifier l\'utilisateur';
+
+  @override
+  String get deleteUser => 'Supprimer l\'utilisateur';
+
+  @override
+  String get deleteUserConfirm =>
+      'Êtes-vous sûr de vouloir supprimer cet utilisateur ?';
+
+  @override
+  String get username => 'Nom d\'utilisateur';
+
+  @override
+  String get password => 'Mot de passe';
 
   @override
   String get fullName => 'Nom complet';
@@ -366,19 +379,22 @@ class AppLocalizationsFr extends AppLocalizations {
   String get role => 'Rôle';
 
   @override
-  String get admin => 'Admin';
+  String get adminRole => 'Administrateur';
 
   @override
-  String get waiter => 'Serveur';
+  String get waiterRole => 'Serveur';
 
   @override
-  String get isActive => 'Est actif';
+  String get chefRole => 'Cuisinier';
 
   @override
-  String get active => 'Actif';
+  String get isActive => 'Actif';
 
   @override
-  String get inactive => 'Inactif';
+  String get userSaved => 'Utilisateur enregistré';
+
+  @override
+  String get userDeleted => 'Utilisateur supprimé';
 
   @override
   String get save => 'Enregistrer';
@@ -390,10 +406,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addItem => 'Ajouter article';
 
   @override
-  String get addMenuItem => 'Add Menu Item';
+  String get addMenuItem => 'Ajouter Menu Item';
 
   @override
-  String get editMenuItem => 'Edit Menu Item';
+  String get editMenuItem => 'Modifier Menu Item';
 
   @override
   String get quickAdd => 'Ajout rapide';
@@ -414,7 +430,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deleteItem => 'Supprimer l\'article';
 
   @override
-  String get deleteItemConfirm => 'Delete this item?';
+  String get deleteItemConfirm => 'Supprimer cet article ?';
 
   @override
   String get toggleAvailability => 'Changer disponibilité';
@@ -423,13 +439,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get itemName => 'Nom de l\'article';
 
   @override
-  String get dishName => 'Dish Name';
+  String get dishName => 'Nom du plat';
 
   @override
   String get category => 'Catégorie';
 
   @override
-  String get allCategories => 'All Categories';
+  String get allCategories => 'Toutes catégories';
 
   @override
   String get newCategory => 'Nouvelle catégorie';
@@ -459,7 +475,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prepTime => 'Temps prép. (min)';
 
   @override
-  String get prepTimeMinutes => 'Prep Time (min)';
+  String get prepTimeMinutes => 'Temps prép. (min)';
 
   @override
   String get spiceLevel => 'Niveau d\'épice';
@@ -599,34 +615,33 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get markItemReady => 'Prêt';
-
-  @override
-  String get markItemServed => 'Servi';
-
-  @override
-  String get allItemsServed => 'Tous les plats servis';
-
-  @override
   String get markAsServed => 'Marquer comme Servi';
-
-  @override
-  String get allItemsFired => 'Tous les articles sont envoyés en cuisine';
 
   @override
   String get waitingPreparation => 'En attente de préparation';
 
   @override
-  String get readyToServe => 'Prêt à servir';
+  String get markItemServed => 'Servi';
 
   @override
-  String get markReady => 'Marquer comme Prêt';
+  String get markReady => 'Prêt';
 
   @override
-  String get kitchenTicket => 'Ticket Cuisine';
+  String get chefAppBarTitle => 'Cuisine – Boitex';
 
   @override
-  String get noActiveTickets => 'Aucun ticket actif';
+  String get markItemReady => 'Prêt';
+
+  @override
+  String itemReadyNotification(Object item, Object table) {
+    return '$item prêt (Table $table)';
+  }
+
+  @override
+  String get waitingForService => 'En attente de service';
+
+  @override
+  String get noActiveTickets => 'Aucune commande en cours';
 
   @override
   String get yes => 'Oui';

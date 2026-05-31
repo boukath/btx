@@ -66,9 +66,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   String _getRoleName(UserRole? role, AppLocalizations l10n) {
-    if (role == UserRole.admin) return l10n.admin.toUpperCase();
-    if (role == UserRole.waiter) return l10n.waiter.toUpperCase();
-    return '';
+    switch (role) {
+      case UserRole.admin: return l10n.adminRole.toUpperCase();
+      case UserRole.waiter: return l10n.waiterRole.toUpperCase();
+      case UserRole.chef: return l10n.chefRole.toUpperCase();
+      default: return '';
+    }
   }
 
   Widget _buildHeader(String title) {

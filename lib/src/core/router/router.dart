@@ -19,6 +19,7 @@ import 'package:boitex_pos/src/features/connection/presentation/screens/mode_sel
 import 'package:boitex_pos/src/features/connection/presentation/screens/waiter_connection_screen.dart';
 import 'package:boitex_pos/src/features/main_shell/presentation/screens/waiter_shell.dart';
 import 'package:boitex_pos/src/features/order/presentation/screens/waiter_order_screen.dart';
+import 'package:boitex_pos/src/features/kitchen/presentation/screens/chef_kitchen_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authStateListener = ValueNotifier<User?>(null);
@@ -85,6 +86,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           if (connection.mode == PosMode.client && !connection.isConnected && state.matchedLocation != '/waiter-connect') {
             return '/waiter-connect';
           }
+          
+          if (user.role == UserRole.chef) {
+            return '/chef-kitchen';
+          }
+
           if (isGoingToLogin || isGoingToModeSelect || (connection.mode == PosMode.client && state.matchedLocation == '/main')) {
             return connection.mode == PosMode.main ? '/main' : '/waiter-main';
           }
@@ -157,6 +163,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/floor-editor',
         pageBuilder: (context, state) => fadeTransition(context, state, const FloorPlanEditorScreen()),
+      ),
+      GoRoute(
+        path: '/chef-kitchen',
+        pageBuilder: (context, state) => fadeTransition(context, state, const ChefKitchenScreen()),
       ),
     ],
   );

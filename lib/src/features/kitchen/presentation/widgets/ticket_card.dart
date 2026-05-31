@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:boitex_pos/src/features/order/models/order.dart';
-import 'package:boitex_pos/src/features/kitchen/providers/kitchen_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
 import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 import 'package:boitex_pos/src/core/network/sync_service.dart';

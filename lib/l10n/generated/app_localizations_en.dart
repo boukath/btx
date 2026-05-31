@@ -336,9 +336,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currency => 'Currency';
 
   @override
-  String get manageUsers => 'Manage Users';
-
-  @override
   String get manageMenu => 'Manage Menu';
 
   @override
@@ -354,10 +351,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get userManagement => 'User Management';
 
   @override
+  String get manageUsers => 'Manage Users';
+
+  @override
   String get addUser => 'Add User';
 
   @override
   String get editUser => 'Edit User';
+
+  @override
+  String get deleteUser => 'Delete User';
+
+  @override
+  String get deleteUserConfirm => 'Are you sure you want to delete this user?';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get password => 'Password';
 
   @override
   String get fullName => 'Full Name';
@@ -366,19 +378,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get role => 'Role';
 
   @override
-  String get admin => 'Admin';
+  String get adminRole => 'Administrator';
 
   @override
-  String get waiter => 'Waiter';
+  String get waiterRole => 'Waiter';
 
   @override
-  String get isActive => 'Is Active';
+  String get chefRole => 'Chef';
 
   @override
-  String get active => 'Active';
+  String get isActive => 'Active';
 
   @override
-  String get inactive => 'Inactive';
+  String get userSaved => 'User saved';
+
+  @override
+  String get userDeleted => 'User deleted';
 
   @override
   String get save => 'Save';
@@ -598,34 +613,33 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get markItemReady => 'Ready';
-
-  @override
-  String get markItemServed => 'Served';
-
-  @override
-  String get allItemsServed => 'All items served';
-
-  @override
   String get markAsServed => 'Mark as Served';
-
-  @override
-  String get allItemsFired => 'All items sent to kitchen';
 
   @override
   String get waitingPreparation => 'Waiting for preparation';
 
   @override
-  String get readyToServe => 'Ready to serve';
+  String get markItemServed => 'Served';
 
   @override
-  String get markReady => 'Mark Ready';
+  String get markReady => 'Ready';
 
   @override
-  String get kitchenTicket => 'Kitchen Ticket';
+  String get chefAppBarTitle => 'Kitchen – Boitex';
 
   @override
-  String get noActiveTickets => 'No active tickets';
+  String get markItemReady => 'Ready';
+
+  @override
+  String itemReadyNotification(Object item, Object table) {
+    return '$item ready (Table $table)';
+  }
+
+  @override
+  String get waitingForService => 'Waiting for service';
+
+  @override
+  String get noActiveTickets => 'No active orders';
 
   @override
   String get yes => 'Yes';

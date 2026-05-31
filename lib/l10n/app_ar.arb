@@ -54,6 +54,13 @@
   "delete": "حذف",
 
   "orderForTable": "طلب – طاولة {tableNumber}",
+  "@orderForTable": {
+    "placeholders": {
+      "tableNumber": {
+        "type": "String"
+      }
+    }
+  },
   "menu": "القائمة",
   "order": "الطلب",
   "seat": "مقعد",
@@ -83,7 +90,16 @@
   "total": "المجموع",
   "pay": "دفع",
   "confirmPayment": "تأكيد دفع {amount}؟",
-  "paymentSuccessful": "تم الدفع بناح",
+  "@confirmPayment": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentSuccessful": "تم الدفع بنجاح",
+  "noChecksCreated": "لم يتم إنشاء فواتير. قم بتقسيم الطلب أولاً.",
+  "paymentProcessedMainOnly": "يمكن معالجة الدفع فقط على الجهاز الرئيسي",
 
   "dashboardTitle": "لوحة القيادة",
   "overview": "نظرة عامة",
@@ -104,39 +120,56 @@
   "ordering": "طلب",
   "seated": "جالس",
   "minutesShort": "{minutes} د",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
 
   "settingsTitle": "الإعدادات",
   "restaurantInfo": "معلومات المطعم",
   "restaurantName": "اسم المطعم",
   "currency": "العملة",
-  "manageUsers": "إدارة المستخدمين",
   "manageMenu": "إدارة القائمة",
   "editFloorPlan": "تعديل مخطط الطوابق",
   "logout": "تسجيل الخروج",
   "profile": "الملف الشخصي",
   "userManagement": "إدارة المستخدمين",
+  "manageUsers": "إدارة المستخدمين",
   "addUser": "إضافة مستخدم",
   "editUser": "تعديل المستخدم",
+  "deleteUser": "حذف المستخدم",
+  "deleteUserConfirm": "هل أنت متأكد من حذف هذا المستخدم؟",
+  "username": "اسم المستخدم",
+  "password": "كلمة المرور",
   "fullName": "الاسم الكامل",
   "role": "الدور",
-  "admin": "مسؤول",
-  "waiter": "نادل",
+  "adminRole": "مسؤول",
+  "waiterRole": "نادل",
+  "chefRole": "طاهٍ",
   "isActive": "نشط",
-  "active": "نشط",
-  "inactive": "غير نشط",
+  "userSaved": "تم حفظ المستخدم",
+  "userDeleted": "تم حذف المستخدم",
   "save": "حفظ",
 
   "menuManagement": "إدارة القائمة",
   "addItem": "إضافة صنف",
+  "addMenuItem": "إضافة صنف منيو",
+  "editMenuItem": "تعديل صنف منيو",
   "quickAdd": "إضافة سريعة",
   "generateMenuQR": "توليد رمز QR للمنيو",
   "searchMenu": "البحث في القائمة...",
   "editItem": "تعديل الصنف",
   "duplicateItem": "تكرار الصنف",
   "deleteItem": "حذف الصنف",
+  "deleteItemConfirm": "حذف هذا الصنف؟",
   "toggleAvailability": "تبديل التوفر",
   "itemName": "اسم الصنف",
+  "dishName": "اسم الطبق",
   "category": "الفئة",
+  "allCategories": "جميع الفئات",
   "newCategory": "فئة جديدة",
   "price": "السعر",
   "description": "الوصف",
@@ -146,8 +179,10 @@
   "removePhoto": "إزالة الصورة",
   "dietaryTags": "العلامات الغذائية",
   "prepTime": "وقت التحضير (دقيقة)",
+  "prepTimeMinutes": "وقت التحضير (دقيقة)",
   "spiceLevel": "مستوى الحار",
   "calories": "السعرات الحرارية",
+  "caloriesKcal": "السعرات الحرارية",
   "availability": "متوفر",
   "manageModifiers": "إدارة الإضافات",
   "noMenuItems": "لا توجد أصناف في القائمة بعد. اضغط على + لإضافة أول صنف.",
@@ -200,15 +235,14 @@
       "table": { "type": "String" }
     }
   },
-  "markItemReady": "جاهز",
-  "markItemServed": "تم التقديم",
-  "allItemsServed": "تم تقديم جميع الأطباق",
   "markAsServed": "تمييز كمقدم",
-  "allItemsFired": "تم إرسال جميع الطلبات للمطبخ",
   "waitingPreparation": "في انتظار التحضير",
-  "readyToServe": "جاهز للتقديم",
-  "markReady": "تمييز كجاهز",
-  "kitchenTicket": "طلب المطبخ",
+  "markItemServed": "تم التقديم",
+  "markReady": "جاهز",
+  "chefAppBarTitle": "المطبخ – بويتكس",
+  "markItemReady": "جاهز",
+  "itemReadyNotification": "{item} جاهز (طاولة {table})",
+  "waitingForService": "في انتظار التقديم",
   "noActiveTickets": "لا توجد طلبات نشطة",
   "yes": "نعم",
   "no": "لا",

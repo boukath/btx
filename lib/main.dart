@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:boitex_pos/src/core/router/router.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
 import 'package:boitex_pos/l10n/generated/app_localizations.dart';
-import 'package:boitex_pos/src/core/network/waiter_background_service.dart'; // 1. Added import for the background service
+import 'package:boitex_pos/src/core/network/waiter_background_service.dart';
 
-// 2. Changed main() to be async so we can await the initialization
 void main() async {
-  // 3. Crucial: Ensure the Flutter engine is ready before calling native code
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 4. Initialize our custom background service for kitchen alerts
+  await Hive.initFlutter();
+  await Hive.openBox('users');
+
   await WaiterBackgroundService.initialize();
 
   runApp(

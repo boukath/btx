@@ -253,15 +253,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get paymentSuccessful => 'تم الدفع بناح';
+  String get paymentSuccessful => 'تم الدفع بنجاح';
 
   @override
-  String get noChecksCreated =>
-      'No checks created. Go back and split the order first.';
+  String get noChecksCreated => 'لم يتم إنشاء فواتير. قم بتقسيم الطلب أولاً.';
 
   @override
   String get paymentProcessedMainOnly =>
-      'Payment can only be processed on Main POS';
+      'يمكن معالجة الدفع فقط على الجهاز الرئيسي';
 
   @override
   String get dashboardTitle => 'لوحة القيادة';
@@ -335,9 +334,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currency => 'العملة';
 
   @override
-  String get manageUsers => 'إدارة المستخدمين';
-
-  @override
   String get manageMenu => 'إدارة القائمة';
 
   @override
@@ -353,10 +349,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get userManagement => 'إدارة المستخدمين';
 
   @override
+  String get manageUsers => 'إدارة المستخدمين';
+
+  @override
   String get addUser => 'إضافة مستخدم';
 
   @override
   String get editUser => 'تعديل المستخدم';
+
+  @override
+  String get deleteUser => 'حذف المستخدم';
+
+  @override
+  String get deleteUserConfirm => 'هل أنت متأكد من حذف هذا المستخدم؟';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get password => 'كلمة المرور';
 
   @override
   String get fullName => 'الاسم الكامل';
@@ -365,19 +376,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get role => 'الدور';
 
   @override
-  String get admin => 'مسؤول';
+  String get adminRole => 'مسؤول';
 
   @override
-  String get waiter => 'نادل';
+  String get waiterRole => 'نادل';
+
+  @override
+  String get chefRole => 'طاهٍ';
 
   @override
   String get isActive => 'نشط';
 
   @override
-  String get active => 'نشط';
+  String get userSaved => 'تم حفظ المستخدم';
 
   @override
-  String get inactive => 'غير نشط';
+  String get userDeleted => 'تم حذف المستخدم';
 
   @override
   String get save => 'حفظ';
@@ -389,10 +403,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addItem => 'إضافة صنف';
 
   @override
-  String get addMenuItem => 'Add Menu Item';
+  String get addMenuItem => 'إضافة صنف منيو';
 
   @override
-  String get editMenuItem => 'Edit Menu Item';
+  String get editMenuItem => 'تعديل صنف منيو';
 
   @override
   String get quickAdd => 'إضافة سريعة';
@@ -413,7 +427,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get deleteItem => 'حذف الصنف';
 
   @override
-  String get deleteItemConfirm => 'Delete this item?';
+  String get deleteItemConfirm => 'حذف هذا الصنف؟';
 
   @override
   String get toggleAvailability => 'تبديل التوفر';
@@ -422,13 +436,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get itemName => 'اسم الصنف';
 
   @override
-  String get dishName => 'Dish Name';
+  String get dishName => 'اسم الطبق';
 
   @override
   String get category => 'الفئة';
 
   @override
-  String get allCategories => 'All Categories';
+  String get allCategories => 'جميع الفئات';
 
   @override
   String get newCategory => 'فئة جديدة';
@@ -458,7 +472,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get prepTime => 'وقت التحضير (دقيقة)';
 
   @override
-  String get prepTimeMinutes => 'Prep Time (min)';
+  String get prepTimeMinutes => 'وقت التحضير (دقيقة)';
 
   @override
   String get spiceLevel => 'مستوى الحار';
@@ -467,7 +481,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get calories => 'السعرات الحرارية';
 
   @override
-  String get caloriesKcal => 'Calories (kcal)';
+  String get caloriesKcal => 'السعرات الحرارية';
 
   @override
   String get availability => 'متوفر';
@@ -598,31 +612,30 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get markItemReady => 'جاهز';
-
-  @override
-  String get markItemServed => 'تم التقديم';
-
-  @override
-  String get allItemsServed => 'تم تقديم جميع الأطباق';
-
-  @override
   String get markAsServed => 'تمييز كمقدم';
-
-  @override
-  String get allItemsFired => 'تم إرسال جميع الطلبات للمطبخ';
 
   @override
   String get waitingPreparation => 'في انتظار التحضير';
 
   @override
-  String get readyToServe => 'جاهز للتقديم';
+  String get markItemServed => 'تم التقديم';
 
   @override
-  String get markReady => 'تمييز كجاهز';
+  String get markReady => 'جاهز';
 
   @override
-  String get kitchenTicket => 'طلب المطبخ';
+  String get chefAppBarTitle => 'المطبخ – بويتكس';
+
+  @override
+  String get markItemReady => 'جاهز';
+
+  @override
+  String itemReadyNotification(Object item, Object table) {
+    return '$item جاهز (طاولة $table)';
+  }
+
+  @override
+  String get waitingForService => 'في انتظار التقديم';
 
   @override
   String get noActiveTickets => 'لا توجد طلبات نشطة';

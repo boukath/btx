@@ -55,7 +55,7 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
 
         if (newItem.status == OrderItemStatus.ready && (oldItem == null || oldItem.status != OrderItemStatus.ready)) {
           final l10n = AppLocalizations.of(context);
-          _showReadyNotification(l10n.itemReady(newItem.item.name, widget.tableId.toString()));
+          _showReadyNotification(l10n.itemReadyNotification(newItem.item.name, widget.tableId.toString()));
         }
       }
     });

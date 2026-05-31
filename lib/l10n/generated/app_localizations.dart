@@ -736,12 +736,6 @@ abstract class AppLocalizations {
   /// **'Currency'**
   String get currency;
 
-  /// No description provided for @manageUsers.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage Users'**
-  String get manageUsers;
-
   /// No description provided for @manageMenu.
   ///
   /// In en, this message translates to:
@@ -772,6 +766,12 @@ abstract class AppLocalizations {
   /// **'User Management'**
   String get userManagement;
 
+  /// No description provided for @manageUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Users'**
+  String get manageUsers;
+
   /// No description provided for @addUser.
   ///
   /// In en, this message translates to:
@@ -783,6 +783,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit User'**
   String get editUser;
+
+  /// No description provided for @deleteUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete User'**
+  String get deleteUser;
+
+  /// No description provided for @deleteUserConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this user?'**
+  String get deleteUserConfirm;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
 
   /// No description provided for @fullName.
   ///
@@ -796,35 +820,41 @@ abstract class AppLocalizations {
   /// **'Role'**
   String get role;
 
-  /// No description provided for @admin.
+  /// No description provided for @adminRole.
   ///
   /// In en, this message translates to:
-  /// **'Admin'**
-  String get admin;
+  /// **'Administrator'**
+  String get adminRole;
 
-  /// No description provided for @waiter.
+  /// No description provided for @waiterRole.
   ///
   /// In en, this message translates to:
   /// **'Waiter'**
-  String get waiter;
+  String get waiterRole;
+
+  /// No description provided for @chefRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Chef'**
+  String get chefRole;
 
   /// No description provided for @isActive.
   ///
   /// In en, this message translates to:
-  /// **'Is Active'**
+  /// **'Active'**
   String get isActive;
 
-  /// No description provided for @active.
+  /// No description provided for @userSaved.
   ///
   /// In en, this message translates to:
-  /// **'Active'**
-  String get active;
+  /// **'User saved'**
+  String get userSaved;
 
-  /// No description provided for @inactive.
+  /// No description provided for @userDeleted.
   ///
   /// In en, this message translates to:
-  /// **'Inactive'**
-  String get inactive;
+  /// **'User deleted'**
+  String get userDeleted;
 
   /// No description provided for @save.
   ///
@@ -1246,35 +1276,11 @@ abstract class AppLocalizations {
   /// **'Item ready: {item} (Table {table})'**
   String itemReady(String item, String table);
 
-  /// No description provided for @markItemReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Ready'**
-  String get markItemReady;
-
-  /// No description provided for @markItemServed.
-  ///
-  /// In en, this message translates to:
-  /// **'Served'**
-  String get markItemServed;
-
-  /// No description provided for @allItemsServed.
-  ///
-  /// In en, this message translates to:
-  /// **'All items served'**
-  String get allItemsServed;
-
   /// No description provided for @markAsServed.
   ///
   /// In en, this message translates to:
   /// **'Mark as Served'**
   String get markAsServed;
-
-  /// No description provided for @allItemsFired.
-  ///
-  /// In en, this message translates to:
-  /// **'All items sent to kitchen'**
-  String get allItemsFired;
 
   /// No description provided for @waitingPreparation.
   ///
@@ -1282,28 +1288,46 @@ abstract class AppLocalizations {
   /// **'Waiting for preparation'**
   String get waitingPreparation;
 
-  /// No description provided for @readyToServe.
+  /// No description provided for @markItemServed.
   ///
   /// In en, this message translates to:
-  /// **'Ready to serve'**
-  String get readyToServe;
+  /// **'Served'**
+  String get markItemServed;
 
   /// No description provided for @markReady.
   ///
   /// In en, this message translates to:
-  /// **'Mark Ready'**
+  /// **'Ready'**
   String get markReady;
 
-  /// No description provided for @kitchenTicket.
+  /// No description provided for @chefAppBarTitle.
   ///
   /// In en, this message translates to:
-  /// **'Kitchen Ticket'**
-  String get kitchenTicket;
+  /// **'Kitchen – Boitex'**
+  String get chefAppBarTitle;
+
+  /// No description provided for @markItemReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get markItemReady;
+
+  /// No description provided for @itemReadyNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'{item} ready (Table {table})'**
+  String itemReadyNotification(Object item, Object table);
+
+  /// No description provided for @waitingForService.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for service'**
+  String get waitingForService;
 
   /// No description provided for @noActiveTickets.
   ///
   /// In en, this message translates to:
-  /// **'No active tickets'**
+  /// **'No active orders'**
   String get noActiveTickets;
 
   /// No description provided for @yes.
