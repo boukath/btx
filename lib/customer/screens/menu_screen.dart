@@ -19,12 +19,11 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
   String _selectedCategory = 'Appetizers';
   final List<OrderItem> _cart = [];
 
-  void _addToCart(MenuItem item, List<ModifierChoice> choices, Course course, String? notes) {
+  void _addToCart(MenuItem item, List<ModifierChoice> choices, String? notes) {
     setState(() {
       _cart.add(OrderItem(
         item: item,
         quantity: 1,
-        course: course,
         modifierChoices: choices,
         notes: notes,
       ));
@@ -110,13 +109,13 @@ class _MenuScreenState extends ConsumerState<MenuScreen> {
           item: item,
           onTap: () {
             if (item.modifierGroups.isEmpty) {
-              _addToCart(item, [], Course.main, null);
+              _addToCart(item, [], null);
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('${item.name} added to cart'), duration: const Duration(seconds: 1)),
               );
             } else {
-              ModifierSheet.show(context, item, (choices, course, notes) {
-                _addToCart(item, choices, course, notes);
+              ModifierSheet.show(context, item, (choices, notes) {
+                _addToCart(item, choices, notes);
               });
             }
           },
@@ -189,7 +188,7 @@ class _MenuItemCard extends StatelessWidget {
               const SizedBox(height: 12),
               Text(item.name, style: const TextStyle(fontWeight: FontWeight.bold), maxLines: 2, overflow: TextOverflow.ellipsis),
               const SizedBox(height: 4),
-              Text('\\$${item.price.toStringAsFixed(2)}', style: const TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.w600)),
+              Text('\$${item.price.toStringAsFixed(2)}', style: const TextStyle(color: AppTheme.primaryBlue, fontWeight: FontWeight.w600)),
             ],
           ),
         ),

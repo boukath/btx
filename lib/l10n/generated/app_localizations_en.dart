@@ -176,18 +176,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seat => 'Seat';
 
   @override
-  String get course => 'Course';
-
-  @override
-  String get appetizer => 'Appetizer';
-
-  @override
-  String get main => 'Main';
-
-  @override
-  String get dessert => 'Dessert';
-
-  @override
   String get drinks => 'Drinks';
 
   @override
@@ -206,21 +194,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sendToKitchen => 'Send to Kitchen';
 
   @override
-  String get fireAppetizers => 'Fire Appetizers';
-
-  @override
-  String get fireMains => 'Fire Mains';
-
-  @override
-  String get fireDesserts => 'Fire Desserts';
-
-  @override
   String get fired => 'Fired';
-
-  @override
-  String courseFired(String course) {
-    return '$course fired!';
-  }
 
   @override
   String get sendToCashier => 'Send to Cashier';
@@ -416,16 +390,106 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addItem => 'Add Item';
 
   @override
+  String get addMenuItem => 'Add Menu Item';
+
+  @override
+  String get editMenuItem => 'Edit Menu Item';
+
+  @override
+  String get quickAdd => 'Quick Add';
+
+  @override
+  String get generateMenuQR => 'Generate Menu QR';
+
+  @override
+  String get searchMenu => 'Search menu...';
+
+  @override
   String get editItem => 'Edit Item';
+
+  @override
+  String get duplicateItem => 'Duplicate';
+
+  @override
+  String get deleteItem => 'Delete Item';
+
+  @override
+  String get deleteItemConfirm => 'Delete this item?';
+
+  @override
+  String get toggleAvailability => 'Toggle Availability';
 
   @override
   String get itemName => 'Item Name';
 
   @override
+  String get dishName => 'Dish Name';
+
+  @override
   String get category => 'Category';
 
   @override
+  String get allCategories => 'All Categories';
+
+  @override
+  String get newCategory => 'New Category';
+
+  @override
   String get price => 'Price';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get photo => 'Photo';
+
+  @override
+  String get takePhoto => 'Take Photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from Gallery';
+
+  @override
+  String get removePhoto => 'Remove Photo';
+
+  @override
+  String get dietaryTags => 'Dietary Tags';
+
+  @override
+  String get prepTime => 'Prep Time (min)';
+
+  @override
+  String get prepTimeMinutes => 'Prep Time (min)';
+
+  @override
+  String get spiceLevel => 'Spice Level';
+
+  @override
+  String get calories => 'Calories (kcal)';
+
+  @override
+  String get caloriesKcal => 'Calories (kcal)';
+
+  @override
+  String get availability => 'Available';
+
+  @override
+  String get manageModifiers => 'Manage Modifiers';
+
+  @override
+  String get noMenuItems => 'No menu items yet. Tap + to add your first dish.';
+
+  @override
+  String get menuQRTitle => 'Menu QR Code';
+
+  @override
+  String get scanToView => 'Scan to view our menu';
+
+  @override
+  String get viewFullMenu => 'View Full Menu';
+
+  @override
+  String get showMenu => 'Show Menu';
 
   @override
   String get modifierGroups => 'Modifier Groups';
@@ -524,6 +588,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoMode => 'Use Demo Mode';
+
+  @override
+  String get orderReady => 'Order ready';
+
+  @override
+  String itemReady(String item, String table) {
+    return 'Item ready: $item (Table $table)';
+  }
+
+  @override
+  String get markItemReady => 'Ready';
+
+  @override
+  String get markItemServed => 'Served';
+
+  @override
+  String get allItemsServed => 'All items served';
+
+  @override
+  String get markAsServed => 'Mark as Served';
+
+  @override
+  String get allItemsFired => 'All items sent to kitchen';
+
+  @override
+  String get waitingPreparation => 'Waiting for preparation';
+
+  @override
+  String get readyToServe => 'Ready to serve';
+
+  @override
+  String get markReady => 'Mark Ready';
+
+  @override
+  String get kitchenTicket => 'Kitchen Ticket';
+
+  @override
+  String get noActiveTickets => 'No active tickets';
 
   @override
   String get yes => 'Yes';

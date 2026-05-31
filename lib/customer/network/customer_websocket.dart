@@ -40,7 +40,7 @@ class CustomerWebSocketNotifier extends StateNotifier<CustomerWebSocketState> {
 
   void _connect() {
     final host = html.window.location.hostname;
-    final url = 'ws://DZDhost:8080/ws';
+    final url = 'ws://$host:8080/ws';
     
     _socket = html.WebSocket(url);
     
@@ -99,7 +99,6 @@ class CustomerWebSocketNotifier extends StateNotifier<CustomerWebSocketState> {
           'menuItemId': i.item.id,
           'quantity': i.quantity,
           'modifierChoices': i.modifierChoices.map((c) => c.toMap()).toList(),
-          'course': i.course.name,
           'notes': i.notes,
         }).toList(),
       }

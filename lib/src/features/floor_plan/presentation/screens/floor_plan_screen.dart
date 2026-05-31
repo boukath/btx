@@ -12,6 +12,7 @@ import 'package:boitex_pos/src/features/connection/providers/connection_provider
 import 'package:boitex_pos/src/core/network/sync_service.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/widgets/qr_code_dialog.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/screens/floor_plan_editor_screen.dart';
+import 'package:boitex_pos/src/features/menu/presentation/screens/menu_display_screen.dart';
 import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class FloorPlanScreen extends ConsumerStatefulWidget {
@@ -345,6 +346,9 @@ class _FloorPlanScreenState extends ConsumerState<FloorPlanScreen> {
       case 'open':
         context.push('/order/${table.id}');
         break;
+      case 'menu':
+        Navigator.push(context, MaterialPageRoute(builder: (context) => MenuDisplayScreen()));
+        break;
       case 'qr':
         final conn = ref.read(connectionProvider);
         showDialog(
@@ -477,6 +481,7 @@ class _TableActionSheet extends StatelessWidget {
           ),
           const Divider(),
           _buildActionItem(context, Icons.open_in_new_rounded, l10n.openTable, "open"),
+          _buildActionItem(context, Icons.menu_book_rounded, l10n.showMenu, "menu"),
           _buildActionItem(context, Icons.qr_code_2_rounded, l10n.qrCode, "qr"),
           _buildActionItem(context, Icons.check_circle_outline_rounded, l10n.markOccupied, "occupied", color: AppTheme.primaryBlue),
           _buildActionItem(context, Icons.cleaning_services_rounded, l10n.markDirty, "dirty", color: Colors.orange),

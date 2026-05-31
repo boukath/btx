@@ -28,8 +28,7 @@ class SyncService {
   static void addItemToOrder(
     WidgetRef ref,
     int tableId,
-    MenuItem item,
-    Course course, {
+    MenuItem item, {
     List<ModifierChoice> choices = const [],
     String? notes,
   }) {
@@ -38,7 +37,7 @@ class SyncService {
 
     if (connectionState.mode == PosMode.main) {
       ref.read(orderProvider.notifier).addItemWithModifiers(
-        tableId, item, course, choices: choices, notes: notes
+        tableId, item, choices: choices, notes: notes
       );
       final order = ref.read(orderProvider)[tableId];
       if (order != null) {
@@ -53,7 +52,6 @@ class SyncService {
         'payload': {
           'tableId': tableId,
           'itemId': item.id,
-          'course': course.name,
           'choices': choices.map((c) => c.toMap()).toList(),
           'notes': notes,
         }
@@ -61,20 +59,97 @@ class SyncService {
     }
   }
 
-  static void fireCourse(WidgetRef ref, int tableId, Course course) {
+  static void fireOrder(WidgetRef ref, int tableId) {
     final PosConnectionState connectionState = ref.read(connectionProvider);
     final PosConnectionNotifier connectionNotifier = ref.read(connectionProvider.notifier);
 
     if (connectionState.mode == PosMode.main) {
-      ref.read(orderProvider.notifier).fireCourse(tableId, course);
+      ref.read(orderProvider.notifier).fireAllItems(tableId);
+      final order = ref.read(orderProvider)[tableId];
       connectionNotifier.broadcast({
-        'type': 'order_fired',
-        'payload': {'tableId': tableId, 'course': course.name}
+        'type': 'order_updated',
+        'payload': {'tableId': tableId, 'order': order?.toMap()}
       });
     } else {
       connectionNotifier.sendToServer({
-        'type': 'order_fire_course',
-        'payload': {'tableId': tableId, 'course': course.name}
+        'type': 'order_fire',
+        'payload': {'tableId': tableId}
+      });
+    }
+  }
+
+  static void markOrderReady(WidgetRef ref, int tableId) {
+    final PosConnectionState connectionState = ref.read(connectionProvider);
+    final PosConnectionNotifier connectionNotifier = ref.read(connectionProvider.notifier);
+
+    if (connectionState.mode == PosMode.main) {
+      ref.read(orderProvider.notifier).markAllReady(tableId);
+      final order = ref.read(orderProvider)[tableId];
+      connectionNotifier.broadcast({
+        'type': 'order_updated',
+        'payload': {'tableId': tableId, 'order': order?.toMap()}
+      });
+    } else {
+      connectionNotifier.sendToServer({
+        'type': 'order_ready',
+        'payload': {'tableId': tableId}
+      });
+    }
+  }
+
+  static void markItemReady(WidgetRef ref, int tableId, int index, String itemName) {
+    final PosConnectionState connectionState = ref.read(connectionProvider);
+    final PosConnectionNotifier connectionNotifier = ref.read(connectionProvider.notifier);
+
+    if (connectionState.mode == PosMode.main) {
+      ref.read(orderProvider.notifier).markItemReady(tableId, index);
+      final order = ref.read(orderProvider)[tableId];
+      connectionNotifier.broadcast({
+        'type': 'item_ready',
+        'payload': {'tableId': tableId, 'itemIndex': index, 'itemName': itemName, 'order': order?.toMap()}
+      });
+    } else {
+      connectionNotifier.sendToServer({
+        'type': 'item_ready',
+        'payload': {'tableId': tableId, 'itemIndex': index, 'itemName': itemName}
+      });
+    }
+  }
+
+  static void markItemServed(WidgetRef ref, int tableId, int index) {
+    final PosConnectionState connectionState = ref.read(connectionProvider);
+    final PosConnectionNotifier connectionNotifier = ref.read(connectionProvider.notifier);
+
+    if (connectionState.mode == PosMode.main) {
+      ref.read(orderProvider.notifier).markItemServed(tableId, index);
+      final order = ref.read(orderProvider)[tableId];
+      connectionNotifier.broadcast({
+        'type': 'item_served',
+        'payload': {'tableId': tableId, 'itemIndex': index, 'order': order?.toMap()}
+      });
+    } else {
+      connectionNotifier.sendToServer({
+        'type': 'item_served',
+        'payload': {'tableId': tableId, 'itemIndex': index}
+      });
+    }
+  }
+
+  static void markOrderServed(WidgetRef ref, int tableId) {
+    final PosConnectionState connectionState = ref.read(connectionProvider);
+    final PosConnectionNotifier connectionNotifier = ref.read(connectionProvider.notifier);
+
+    if (connectionState.mode == PosMode.main) {
+      ref.read(orderProvider.notifier).markAllServed(tableId);
+      final order = ref.read(orderProvider)[tableId];
+      connectionNotifier.broadcast({
+        'type': 'order_updated',
+        'payload': {'tableId': tableId, 'order': order?.toMap()}
+      });
+    } else {
+      connectionNotifier.sendToServer({
+        'type': 'order_served',
+        'payload': {'tableId': tableId}
       });
     }
   }

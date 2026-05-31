@@ -9,6 +9,9 @@ import 'package:boitex_pos/src/features/main_shell/presentation/screens/main_she
 import 'package:boitex_pos/src/features/order/presentation/screens/order_screen.dart';
 import 'package:boitex_pos/src/features/payment/presentation/screens/payment_screen.dart';
 import 'package:boitex_pos/src/features/settings/presentation/screens/menu_management_screen.dart';
+import 'package:boitex_pos/src/features/menu/presentation/screens/menu_display_screen.dart';
+import 'package:boitex_pos/src/features/menu/presentation/screens/menu_item_editor_screen.dart';
+import 'package:boitex_pos/src/features/menu/models/menu_item.dart';
 import 'package:boitex_pos/src/features/settings/presentation/screens/user_management_screen.dart';
 import 'package:boitex_pos/src/features/floor_plan/presentation/screens/floor_plan_editor_screen.dart';
 import 'package:boitex_pos/src/features/connection/providers/connection_provider.dart';
@@ -139,6 +142,17 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings/menu',
         pageBuilder: (context, state) => fadeTransition(context, state, const MenuManagementScreen()),
+      ),
+      GoRoute(
+        path: '/settings/menu/display',
+        pageBuilder: (context, state) => fadeTransition(context, state, const MenuDisplayScreen()),
+      ),
+      GoRoute(
+        path: '/settings/menu/edit',
+        pageBuilder: (context, state) {
+          final item = state.extra as MenuItem?;
+          return fadeTransition(context, state, MenuItemEditorScreen(item: item));
+        },
       ),
       GoRoute(
         path: '/settings/floor-editor',

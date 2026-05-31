@@ -30,7 +30,7 @@ class WaiterKitchenScreen extends ConsumerWidget {
         centerTitle: true,
       ),
       body: firedItems.isEmpty
-        ? Center(child: Text(l10n.noFiredItems, style: const TextStyle(color: AppTheme.textSecondary)))
+        ? Center(child: Text(l10n.noActiveTickets, style: const TextStyle(color: AppTheme.textSecondary)))
         : ListView.builder(
             padding: const EdgeInsets.all(20),
             itemCount: firedItems.length,
@@ -60,7 +60,11 @@ class WaiterKitchenScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(item.item.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-                          Text(item.course.name.toUpperCase(), style: const TextStyle(fontSize: 12, color: AppTheme.textSecondary)),
+                          if (item.modifierChoices.isNotEmpty)
+                             Text(
+                              item.modifierChoices.expand((c) => c.selectedOptions).map((o) => o.name).join(', '),
+                              style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                            ),
                         ],
                       ),
                     ),

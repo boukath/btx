@@ -24,75 +24,78 @@ class _ModeSelectionScreenState extends ConsumerState<ModeSelectionScreen> {
     return Scaffold(
       backgroundColor: AppTheme.backgroundLight,
       body: Center(
-        child: Container(
-          width: 450,
-          padding: const EdgeInsets.all(40),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(32),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 40)],
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.point_of_sale_rounded, size: 80, color: AppTheme.primaryBlue),
-              const SizedBox(height: 24),
-              Text(l10n.appName.toUpperCase(), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 2)),
-              const Text('Unified Restaurant Management', style: TextStyle(color: AppTheme.textSecondary)),
-              const SizedBox(height: 48),
-              
-              if (conn.mode == null) ...[
-                _buildModeButton(
-                  title: l10n.mainPos.toUpperCase(),
-                  subtitle: 'This terminal will host the database',
-                  icon: Icons.storage_rounded,
-                  color: AppTheme.primaryBlue,
-                  onTap: () => _showStartServerDialog(l10n),
-                ),
-                const SizedBox(height: 16),
-                _buildModeButton(
-                  title: l10n.commandePos.toUpperCase(),
-                  subtitle: 'Connect to a Main POS terminal',
-                  icon: Icons.tablet_android_rounded,
-                  color: AppTheme.secondaryRed,
-                  onTap: () => ref.read(connectionProvider.notifier).setClientMode(),
-                ),
-              ] else if (conn.mode == PosMode.client) ...[
-                TextField(
-                  controller: _ipController,
-                  decoration: const InputDecoration(labelText: 'Server IP Address', hintText: '192.168.1.x'),
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _portController,
-                  decoration: const InputDecoration(labelText: 'Server Port'),
-                ),
+        // Added SingleChildScrollView here to prevent keyboard overflow
+        child: SingleChildScrollView(
+          child: Container(
+            width: 450,
+            padding: const EdgeInsets.all(40),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(32),
+              boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 40)],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.point_of_sale_rounded, size: 80, color: AppTheme.primaryBlue),
                 const SizedBox(height: 24),
-                if (conn.connectionError != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Text(l10n.connectionFailed, style: const TextStyle(color: Colors.red, fontSize: 12)),
+                Text(l10n.appName.toUpperCase(), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold, letterSpacing: 2)),
+                const Text('Unified Restaurant Management', style: TextStyle(color: AppTheme.textSecondary)),
+                const SizedBox(height: 48),
+
+                if (conn.mode == null) ...[
+                  _buildModeButton(
+                    title: l10n.mainPos.toUpperCase(),
+                    subtitle: 'This terminal will host the database',
+                    icon: Icons.storage_rounded,
+                    color: AppTheme.primaryBlue,
+                    onTap: () => _showStartServerDialog(l10n),
                   ),
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      final success = await ref.read(connectionProvider.notifier).connectToServer(
-                        _ipController.text, 
-                        int.parse(_portController.text)
-                      );
-                      if (success) context.go('/main');
-                    },
-                    child: Text(l10n.connect.toUpperCase()),
+                  const SizedBox(height: 16),
+                  _buildModeButton(
+                    title: l10n.commandePos.toUpperCase(),
+                    subtitle: 'Connect to a Main POS terminal',
+                    icon: Icons.tablet_android_rounded,
+                    color: AppTheme.secondaryRed,
+                    onTap: () => ref.read(connectionProvider.notifier).setClientMode(),
                   ),
-                ),
-                TextButton(
-                  onPressed: () => ref.read(connectionProvider.notifier).disconnect(),
-                  child: Text(l10n.cancel.toUpperCase()),
-                ),
+                ] else if (conn.mode == PosMode.client) ...[
+                  TextField(
+                    controller: _ipController,
+                    decoration: const InputDecoration(labelText: 'Server IP Address', hintText: '192.168.1.x'),
+                  ),
+                  const SizedBox(height: 16),
+                  TextField(
+                    controller: _portController,
+                    decoration: const InputDecoration(labelText: 'Server Port'),
+                  ),
+                  const SizedBox(height: 24),
+                  if (conn.connectionError != null)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: Text(l10n.connectionFailed, style: const TextStyle(color: Colors.red, fontSize: 12)),
+                    ),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        final success = await ref.read(connectionProvider.notifier).connectToServer(
+                            _ipController.text,
+                            int.parse(_portController.text)
+                        );
+                        if (success) context.go('/main');
+                      },
+                      child: Text(l10n.connect.toUpperCase()),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => ref.read(connectionProvider.notifier).disconnect(),
+                    child: Text(l10n.cancel.toUpperCase()),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

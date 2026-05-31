@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 class CustomerWebServer {
   HttpServer? _server;
@@ -9,6 +10,9 @@ class CustomerWebServer {
   CustomerWebServer({required this.webBuildPath});
 
   Future<void> start(int port) async {
+    final appDocDir = await getApplicationDocumentsDirectory();
+    final menuImagesPath = p.join(appDocDir.path, 'menu_images');
+
     try {
       _server = await HttpServer.bind(InternetAddress.anyIPv4, port);
       debugPrint('Customer Web Server started on port $port');
@@ -26,6 +30,19 @@ class CustomerWebServer {
         }
 
         String path = request.uri.path;
+        
+        // Handle static images
+        if (path.startsWith('/images/')) {
+          final fileName = path.replaceFirst('/images/', '');
+          final File imageFile = File(p.join(menuImagesPath, fileName));
+          
+          if (await imageFile.exists()) {
+            request.response.headers.contentType = _getContentType(path);
+            await imageFile.openRead().pipe(request.response);
+            return;
+          }
+        }
+
         if (path == '/') {
           path = '/index.html';
         }

@@ -3,17 +3,7 @@ import 'package:boitex_pos/src/features/menu/models/menu_item.dart';
 import 'package:boitex_pos/src/features/menu/models/modifier_group.dart';
 import 'package:boitex_pos/src/features/menu/models/modifier_option.dart';
 
-enum Course { appetizer, main, dessert }
-
-extension CourseExt on Course {
-  String get displayName {
-    switch (this) {
-      case Course.appetizer: return 'Appetizer';
-      case Course.main: return 'Main';
-      case Course.dessert: return 'Dessert';
-    }
-  }
-}
+enum OrderItemStatus { pending, fired, ready, served }
 
 class ModifierChoice {
   final ModifierGroup group;
@@ -55,21 +45,27 @@ class ModifierChoice {
 class OrderItem {
   final MenuItem item;
   final int quantity;
-  final Course course;
-  final bool isFired;
+  final OrderItemStatus status;
   final List<ModifierChoice> modifierChoices;
   final String? notes;
   final bool isCustomerOrder;
+  final DateTime? firedAt;
+  final DateTime? readyAt;
+  final DateTime? servedAt;
 
   const OrderItem({
     required this.item,
     required this.quantity,
-    this.course = Course.main,
-    this.isFired = false,
+    this.status = OrderItemStatus.pending,
     this.modifierChoices = const [],
     this.notes,
     this.isCustomerOrder = false,
+    this.firedAt,
+    this.readyAt,
+    this.servedAt,
   });
+
+  bool get isFired => status != OrderItemStatus.pending;
 
   double get unitPrice {
     double modifierTotal = modifierChoices.expand((c) => c.selectedOptions).fold(0.0, (sum, opt) => sum + opt.priceAdjustment);
@@ -78,8 +74,7 @@ class OrderItem {
 
   double get totalPrice => unitPrice * quantity;
 
-  bool isIdenticalTo(List<ModifierChoice> otherChoices, Course otherCourse, String? otherNotes) {
-    if (course != otherCourse) return false;
+  bool isIdenticalTo(List<ModifierChoice> otherChoices, String? otherNotes) {
     if (isFired) return false;
     if (notes != otherNotes) return false;
     if (modifierChoices.length != otherChoices.length) return false;
@@ -93,20 +88,24 @@ class OrderItem {
   OrderItem copyWith({
     MenuItem? item,
     int? quantity,
-    Course? course,
-    bool? isFired,
+    OrderItemStatus? status,
     List<ModifierChoice>? modifierChoices,
     String? notes,
     bool? isCustomerOrder,
+    DateTime? firedAt,
+    DateTime? readyAt,
+    DateTime? servedAt,
   }) {
     return OrderItem(
       item: item ?? this.item,
       quantity: quantity ?? this.quantity,
-      course: course ?? this.course,
-      isFired: isFired ?? this.isFired,
+      status: status ?? this.status,
       modifierChoices: modifierChoices ?? this.modifierChoices,
       notes: notes ?? this.notes,
       isCustomerOrder: isCustomerOrder ?? this.isCustomerOrder,
+      firedAt: firedAt ?? this.firedAt,
+      readyAt: readyAt ?? this.readyAt,
+      servedAt: servedAt ?? this.servedAt,
     );
   }
 
@@ -114,11 +113,13 @@ class OrderItem {
     return {
       'item': item.toMap(),
       'quantity': quantity,
-      'course': course.name,
-      'isFired': isFired,
+      'status': status.name,
       'modifierChoices': modifierChoices.map((x) => x.toMap()).toList(),
       'notes': notes,
       'isCustomerOrder': isCustomerOrder,
+      'firedAt': firedAt?.toIso8601String(),
+      'readyAt': readyAt?.toIso8601String(),
+      'servedAt': servedAt?.toIso8601String(),
     };
   }
 
@@ -126,13 +127,15 @@ class OrderItem {
     return OrderItem(
       item: MenuItem.fromMap(map['item']),
       quantity: map['quantity'],
-      course: Course.values.firstWhere((e) => e.name == map['course']),
-      isFired: map['isFired'] ?? false,
+      status: OrderItemStatus.values.firstWhere((e) => e.name == (map['status'] ?? 'pending')),
       modifierChoices: List<ModifierChoice>.from(
         map['modifierChoices']?.map((x) => ModifierChoice.fromMap(x)) ?? [],
       ),
       notes: map['notes'],
       isCustomerOrder: map['isCustomerOrder'] ?? false,
+      firedAt: map['firedAt'] != null ? DateTime.parse(map['firedAt']) : null,
+      readyAt: map['readyAt'] != null ? DateTime.parse(map['readyAt']) : null,
+      servedAt: map['servedAt'] != null ? DateTime.parse(map['servedAt']) : null,
     );
   }
 }
@@ -152,10 +155,38 @@ class Order {
     return items.fold(0.0, (sum, orderItem) => sum + orderItem.totalPrice);
   }
 
-  Order fireCourse(Course course) {
+  bool get isAllFired => items.isNotEmpty && items.every((i) => i.status != OrderItemStatus.pending);
+  bool get isAllReady => items.isNotEmpty && items.where((i) => i.status != OrderItemStatus.pending).every((i) => i.status == OrderItemStatus.ready || i.status == OrderItemStatus.served);
+  bool get isAllServed => items.isNotEmpty && items.every((i) => i.status == OrderItemStatus.served);
+  bool get hasPendingItems => items.any((i) => i.status == OrderItemStatus.pending);
+  bool get hasReadyItems => items.any((i) => i.status == OrderItemStatus.ready);
+
+  Order fireAllPending() {
     final updatedItems = items.map((item) {
-      if (item.course == course && !item.isFired) {
-        return item.copyWith(isFired: true);
+      if (item.status == OrderItemStatus.pending) {
+        return item.copyWith(status: OrderItemStatus.fired, firedAt: DateTime.now());
+      }
+      return item;
+    }).toList();
+
+    return copyWith(items: updatedItems);
+  }
+
+  Order markAllReady() {
+    final updatedItems = items.map((item) {
+      if (item.status == OrderItemStatus.fired) {
+        return item.copyWith(status: OrderItemStatus.ready, readyAt: DateTime.now());
+      }
+      return item;
+    }).toList();
+
+    return copyWith(items: updatedItems);
+  }
+
+  Order markAllServed() {
+    final updatedItems = items.map((item) {
+      if (item.status == OrderItemStatus.ready || item.status == OrderItemStatus.fired) {
+        return item.copyWith(status: OrderItemStatus.served, servedAt: DateTime.now());
       }
       return item;
     }).toList();

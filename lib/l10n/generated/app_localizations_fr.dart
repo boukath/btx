@@ -176,18 +176,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get seat => 'Place';
 
   @override
-  String get course => 'Service';
-
-  @override
-  String get appetizer => 'Entrée';
-
-  @override
-  String get main => 'Plat';
-
-  @override
-  String get dessert => 'Dessert';
-
-  @override
   String get drinks => 'Boissons';
 
   @override
@@ -206,21 +194,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get sendToKitchen => 'Envoyer en cuisine';
 
   @override
-  String get fireAppetizers => 'Lancer Entrées';
-
-  @override
-  String get fireMains => 'Lancer Plats';
-
-  @override
-  String get fireDesserts => 'Lancer Desserts';
-
-  @override
   String get fired => 'Lancé';
-
-  @override
-  String courseFired(String course) {
-    return '$course lancé !';
-  }
 
   @override
   String get sendToCashier => 'Envoyer à la caisse';
@@ -416,16 +390,107 @@ class AppLocalizationsFr extends AppLocalizations {
   String get addItem => 'Ajouter article';
 
   @override
+  String get addMenuItem => 'Add Menu Item';
+
+  @override
+  String get editMenuItem => 'Edit Menu Item';
+
+  @override
+  String get quickAdd => 'Ajout rapide';
+
+  @override
+  String get generateMenuQR => 'Générer QR Menu';
+
+  @override
+  String get searchMenu => 'Rechercher dans le menu...';
+
+  @override
   String get editItem => 'Modifier article';
+
+  @override
+  String get duplicateItem => 'Dupliquer l\'article';
+
+  @override
+  String get deleteItem => 'Supprimer l\'article';
+
+  @override
+  String get deleteItemConfirm => 'Delete this item?';
+
+  @override
+  String get toggleAvailability => 'Changer disponibilité';
 
   @override
   String get itemName => 'Nom de l\'article';
 
   @override
+  String get dishName => 'Dish Name';
+
+  @override
   String get category => 'Catégorie';
 
   @override
+  String get allCategories => 'All Categories';
+
+  @override
+  String get newCategory => 'Nouvelle catégorie';
+
+  @override
   String get price => 'Prix';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get photo => 'Photo';
+
+  @override
+  String get takePhoto => 'Prendre une photo';
+
+  @override
+  String get chooseFromGallery => 'Choisir de la galerie';
+
+  @override
+  String get removePhoto => 'Supprimer la photo';
+
+  @override
+  String get dietaryTags => 'Régimes alimentaires';
+
+  @override
+  String get prepTime => 'Temps prép. (min)';
+
+  @override
+  String get prepTimeMinutes => 'Prep Time (min)';
+
+  @override
+  String get spiceLevel => 'Niveau d\'épice';
+
+  @override
+  String get calories => 'Calories (kcal)';
+
+  @override
+  String get caloriesKcal => 'Calories (kcal)';
+
+  @override
+  String get availability => 'Disponible';
+
+  @override
+  String get manageModifiers => 'Gérer modificateurs';
+
+  @override
+  String get noMenuItems =>
+      'Aucun article. Appuyez sur + pour ajouter votre premier plat.';
+
+  @override
+  String get menuQRTitle => 'Code QR du Menu';
+
+  @override
+  String get scanToView => 'Scannez pour voir notre menu';
+
+  @override
+  String get viewFullMenu => 'Voir le menu complet';
+
+  @override
+  String get showMenu => 'Afficher le menu';
 
   @override
   String get modifierGroups => 'Groupes de modificateurs';
@@ -524,6 +589,44 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoMode => 'Mode Démo';
+
+  @override
+  String get orderReady => 'Commande prête';
+
+  @override
+  String itemReady(String item, String table) {
+    return 'Plat prêt : $item (Table $table)';
+  }
+
+  @override
+  String get markItemReady => 'Prêt';
+
+  @override
+  String get markItemServed => 'Servi';
+
+  @override
+  String get allItemsServed => 'Tous les plats servis';
+
+  @override
+  String get markAsServed => 'Marquer comme Servi';
+
+  @override
+  String get allItemsFired => 'Tous les articles sont envoyés en cuisine';
+
+  @override
+  String get waitingPreparation => 'En attente de préparation';
+
+  @override
+  String get readyToServe => 'Prêt à servir';
+
+  @override
+  String get markReady => 'Marquer comme Prêt';
+
+  @override
+  String get kitchenTicket => 'Ticket Cuisine';
+
+  @override
+  String get noActiveTickets => 'Aucun ticket actif';
 
   @override
   String get yes => 'Oui';

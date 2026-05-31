@@ -7,7 +7,7 @@ import 'package:boitex_pos/src/core/theme/app_theme.dart';
 
 class ModifierSheet extends StatefulWidget {
   final MenuItem item;
-  final Function(List<ModifierChoice> choices, Course course, String? notes) onAdd;
+  final Function(List<ModifierChoice> choices, String? notes) onAdd;
 
   const ModifierSheet({
     super.key,
@@ -15,7 +15,7 @@ class ModifierSheet extends StatefulWidget {
     required this.onAdd,
   });
 
-  static void show(BuildContext context, MenuItem item, Function(List<ModifierChoice>, Course, String?) onAdd) {
+  static void show(BuildContext context, MenuItem item, Function(List<ModifierChoice>, String?) onAdd) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -31,7 +31,6 @@ class ModifierSheet extends StatefulWidget {
 class _ModifierSheetState extends State<ModifierSheet> {
   final Map<int, List<ModifierOption>> _selections = {};
   final TextEditingController _notesController = TextEditingController();
-  Course _selectedCourse = Course.main;
 
   void _toggleOption(ModifierGroup group, ModifierOption option) {
     setState(() {
@@ -76,19 +75,6 @@ class _ModifierSheetState extends State<ModifierSheet> {
                 controller: scrollController,
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 children: [
-                  const Text('Select Course', style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textSecondary)),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: Course.values.map((c) => Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: ChoiceChip(
-                        label: Text(c.displayName),
-                        selected: _selectedCourse == c,
-                        onSelected: (s) => setState(() => _selectedCourse = c),
-                      ),
-                    )).toList(),
-                  ),
-                  const SizedBox(height: 32),
                   ...widget.item.modifierGroups.map((group) => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -125,7 +111,7 @@ class _ModifierSheetState extends State<ModifierSheet> {
                       final group = widget.item.modifierGroups.firstWhere((g) => g.id == e.key);
                       return ModifierChoice(group: group, selectedOptions: e.value);
                     }).toList();
-                    widget.onAdd(choices, _selectedCourse, _notesController.text.isNotEmpty ? _notesController.text : null);
+                    widget.onAdd(choices, _notesController.text.isNotEmpty ? _notesController.text : null);
                     Navigator.pop(context);
                   },
                   child: const Text('ADD TO CART'),

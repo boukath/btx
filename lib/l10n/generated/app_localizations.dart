@@ -430,30 +430,6 @@ abstract class AppLocalizations {
   /// **'Seat'**
   String get seat;
 
-  /// No description provided for @course.
-  ///
-  /// In en, this message translates to:
-  /// **'Course'**
-  String get course;
-
-  /// No description provided for @appetizer.
-  ///
-  /// In en, this message translates to:
-  /// **'Appetizer'**
-  String get appetizer;
-
-  /// No description provided for @main.
-  ///
-  /// In en, this message translates to:
-  /// **'Main'**
-  String get main;
-
-  /// No description provided for @dessert.
-  ///
-  /// In en, this message translates to:
-  /// **'Dessert'**
-  String get dessert;
-
   /// No description provided for @drinks.
   ///
   /// In en, this message translates to:
@@ -490,35 +466,11 @@ abstract class AppLocalizations {
   /// **'Send to Kitchen'**
   String get sendToKitchen;
 
-  /// No description provided for @fireAppetizers.
-  ///
-  /// In en, this message translates to:
-  /// **'Fire Appetizers'**
-  String get fireAppetizers;
-
-  /// No description provided for @fireMains.
-  ///
-  /// In en, this message translates to:
-  /// **'Fire Mains'**
-  String get fireMains;
-
-  /// No description provided for @fireDesserts.
-  ///
-  /// In en, this message translates to:
-  /// **'Fire Desserts'**
-  String get fireDesserts;
-
   /// No description provided for @fired.
   ///
   /// In en, this message translates to:
   /// **'Fired'**
   String get fired;
-
-  /// No description provided for @courseFired.
-  ///
-  /// In en, this message translates to:
-  /// **'{course} fired!'**
-  String courseFired(String course);
 
   /// No description provided for @sendToCashier.
   ///
@@ -892,11 +844,65 @@ abstract class AppLocalizations {
   /// **'Add Item'**
   String get addItem;
 
+  /// No description provided for @addMenuItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Menu Item'**
+  String get addMenuItem;
+
+  /// No description provided for @editMenuItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Menu Item'**
+  String get editMenuItem;
+
+  /// No description provided for @quickAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Add'**
+  String get quickAdd;
+
+  /// No description provided for @generateMenuQR.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Menu QR'**
+  String get generateMenuQR;
+
+  /// No description provided for @searchMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Search menu...'**
+  String get searchMenu;
+
   /// No description provided for @editItem.
   ///
   /// In en, this message translates to:
   /// **'Edit Item'**
   String get editItem;
+
+  /// No description provided for @duplicateItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get duplicateItem;
+
+  /// No description provided for @deleteItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Item'**
+  String get deleteItem;
+
+  /// No description provided for @deleteItemConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get deleteItemConfirm;
+
+  /// No description provided for @toggleAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle Availability'**
+  String get toggleAvailability;
 
   /// No description provided for @itemName.
   ///
@@ -904,17 +910,143 @@ abstract class AppLocalizations {
   /// **'Item Name'**
   String get itemName;
 
+  /// No description provided for @dishName.
+  ///
+  /// In en, this message translates to:
+  /// **'Dish Name'**
+  String get dishName;
+
   /// No description provided for @category.
   ///
   /// In en, this message translates to:
   /// **'Category'**
   String get category;
 
+  /// No description provided for @allCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All Categories'**
+  String get allCategories;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'New Category'**
+  String get newCategory;
+
   /// No description provided for @price.
   ///
   /// In en, this message translates to:
   /// **'Price'**
   String get price;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get photo;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Photo'**
+  String get removePhoto;
+
+  /// No description provided for @dietaryTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Dietary Tags'**
+  String get dietaryTags;
+
+  /// No description provided for @prepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep Time (min)'**
+  String get prepTime;
+
+  /// No description provided for @prepTimeMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep Time (min)'**
+  String get prepTimeMinutes;
+
+  /// No description provided for @spiceLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spice Level'**
+  String get spiceLevel;
+
+  /// No description provided for @calories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories (kcal)'**
+  String get calories;
+
+  /// No description provided for @caloriesKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories (kcal)'**
+  String get caloriesKcal;
+
+  /// No description provided for @availability.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availability;
+
+  /// No description provided for @manageModifiers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Modifiers'**
+  String get manageModifiers;
+
+  /// No description provided for @noMenuItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No menu items yet. Tap + to add your first dish.'**
+  String get noMenuItems;
+
+  /// No description provided for @menuQRTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu QR Code'**
+  String get menuQRTitle;
+
+  /// No description provided for @scanToView.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to view our menu'**
+  String get scanToView;
+
+  /// No description provided for @viewFullMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'View Full Menu'**
+  String get viewFullMenu;
+
+  /// No description provided for @showMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Menu'**
+  String get showMenu;
 
   /// No description provided for @modifierGroups.
   ///
@@ -1101,6 +1233,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use Demo Mode'**
   String get demoMode;
+
+  /// No description provided for @orderReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ready'**
+  String get orderReady;
+
+  /// No description provided for @itemReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Item ready: {item} (Table {table})'**
+  String itemReady(String item, String table);
+
+  /// No description provided for @markItemReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get markItemReady;
+
+  /// No description provided for @markItemServed.
+  ///
+  /// In en, this message translates to:
+  /// **'Served'**
+  String get markItemServed;
+
+  /// No description provided for @allItemsServed.
+  ///
+  /// In en, this message translates to:
+  /// **'All items served'**
+  String get allItemsServed;
+
+  /// No description provided for @markAsServed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Served'**
+  String get markAsServed;
+
+  /// No description provided for @allItemsFired.
+  ///
+  /// In en, this message translates to:
+  /// **'All items sent to kitchen'**
+  String get allItemsFired;
+
+  /// No description provided for @waitingPreparation.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for preparation'**
+  String get waitingPreparation;
+
+  /// No description provided for @readyToServe.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to serve'**
+  String get readyToServe;
+
+  /// No description provided for @markReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Ready'**
+  String get markReady;
+
+  /// No description provided for @kitchenTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen Ticket'**
+  String get kitchenTicket;
+
+  /// No description provided for @noActiveTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'No active tickets'**
+  String get noActiveTickets;
 
   /// No description provided for @yes.
   ///

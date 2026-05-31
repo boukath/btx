@@ -10,7 +10,7 @@ import 'package:boitex_pos/l10n/generated/app_localizations.dart';
 
 class ModifierDialog extends StatefulWidget {
   final MenuItem item;
-  final Function(List<ModifierChoice> choices, Course course, String? notes) onAdd;
+  final Function(List<ModifierChoice> choices, String? notes) onAdd;
 
   const ModifierDialog({
     super.key,
@@ -21,7 +21,7 @@ class ModifierDialog extends StatefulWidget {
   static Future<void> show(
       BuildContext context,
       MenuItem item,
-      Function(List<ModifierChoice>, Course, String?) onAdd
+      Function(List<ModifierChoice>, String?) onAdd
       ) {
     return showModalBottomSheet(
       context: context,
@@ -41,7 +41,6 @@ class ModifierDialog extends StatefulWidget {
 class _ModifierDialogState extends State<ModifierDialog> {
   final Map<int, List<ModifierOption>> _selections = {};
   final TextEditingController _notesController = TextEditingController();
-  Course _selectedCourse = Course.main;
 
   void _toggleOption(ModifierGroup group, ModifierOption option) {
     setState(() {
@@ -57,14 +56,6 @@ class _ModifierDialogState extends State<ModifierDialog> {
         }
       }
     });
-  }
-
-  String _getCourseDisplayName(Course course, AppLocalizations l10n) {
-    switch (course) {
-      case Course.appetizer: return l10n.appetizer;
-      case Course.main: return l10n.main;
-      case Course.dessert: return l10n.dessert;
-    }
   }
 
   @override
@@ -108,15 +99,6 @@ class _ModifierDialogState extends State<ModifierDialog> {
                 controller: scrollController,
                 padding: EdgeInsets.symmetric(horizontal: isPhone ? 20 : 24),
                 children: [
-                  DropdownButtonFormField<Course>(
-                    value: _selectedCourse,
-                    decoration: InputDecoration(labelText: l10n.course),
-                    items: Course.values
-                        .map((c) => DropdownMenuItem(value: c, child: Text(_getCourseDisplayName(c, l10n))))
-                        .toList(),
-                    onChanged: (v) => setState(() => _selectedCourse = v!),
-                  ),
-                  const SizedBox(height: 32),
                   ...widget.item.modifierGroups.map((group) => Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -145,7 +127,7 @@ class _ModifierDialogState extends State<ModifierDialog> {
                     decoration: InputDecoration(labelText: l10n.specialInstructions),
                     maxLines: 2,
                   ),
-                  const SizedBox(height: 100), // Space for bottom button
+                  const SizedBox(height: 100),
                 ],
               ),
             ),
@@ -160,7 +142,7 @@ class _ModifierDialogState extends State<ModifierDialog> {
                       final group = widget.item.modifierGroups.firstWhere((g) => g.id == e.key);
                       return ModifierChoice(group: group, selectedOptions: e.value);
                     }).toList();
-                    widget.onAdd(choices, _selectedCourse, _notesController.text.isNotEmpty ? _notesController.text : null);
+                    widget.onAdd(choices, _notesController.text.isNotEmpty ? _notesController.text : null);
                     Navigator.pop(context);
                   },
                   child: Text(l10n.addToOrder.toUpperCase()),

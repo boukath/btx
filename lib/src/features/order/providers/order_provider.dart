@@ -17,7 +17,6 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
   void addItemWithModifiers(
       int tableId,
       MenuItem item,
-      Course course,
       {List<ModifierChoice> choices = const [], String? notes, bool isCustomerOrder = false}
       ) {
     openOrder(tableId);
@@ -25,10 +24,10 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
     final order = state[tableId]!;
     final items = List<OrderItem>.from(order.items);
 
-    final index = items.indexWhere((i) => 
-      i.item.id == item.id && 
-      i.isIdenticalTo(choices, course, notes) && 
-      i.isCustomerOrder == isCustomerOrder
+    final index = items.indexWhere((i) =>
+    i.item.id == item.id &&
+        i.isIdenticalTo(choices, notes) &&
+        i.isCustomerOrder == isCustomerOrder
     );
 
     if (index != -1) {
@@ -37,7 +36,6 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
       items.add(OrderItem(
           item: item,
           quantity: 1,
-          course: course,
           modifierChoices: choices,
           notes: notes,
           isCustomerOrder: isCustomerOrder
@@ -100,10 +98,69 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
     state = {...state, tableId: order.copyWith(items: items)};
   }
 
-  void fireCourse(int tableId, Course course) {
+  void fireAllItems(int tableId) {
     if (!state.containsKey(tableId)) return;
     final order = state[tableId]!;
-    state = {...state, tableId: order.fireCourse(course)};
+    state = {...state, tableId: order.fireAllPending()};
+  }
+
+  void markAllReady(int tableId) {
+    if (!state.containsKey(tableId)) return;
+    final order = state[tableId]!;
+    state = {...state, tableId: order.markAllReady()};
+  }
+
+  void markAllServed(int tableId) {
+    if (!state.containsKey(tableId)) return;
+    final order = state[tableId]!;
+    state = {...state, tableId: order.markAllServed()};
+  }
+
+  void markItemReady(int tableId, int index) {
+    if (!state.containsKey(tableId)) return;
+    final order = state[tableId]!;
+    final items = List<OrderItem>.from(order.items);
+
+    if (index >= 0 && index < items.length && items[index].status == OrderItemStatus.fired) {
+      items[index] = items[index].copyWith(
+        status: OrderItemStatus.ready,
+        readyAt: DateTime.now(),
+      );
+      state = {...state, tableId: order.copyWith(items: items)};
+    }
+  }
+
+  void markItemServed(int tableId, int index) {
+    if (!state.containsKey(tableId)) return;
+    final order = state[tableId]!;
+    final items = List<OrderItem>.from(order.items);
+
+    if (index >= 0 && index < items.length && items[index].status == OrderItemStatus.ready) {
+      items[index] = items[index].copyWith(
+        status: OrderItemStatus.served,
+        servedAt: DateTime.now(),
+      );
+      state = {...state, tableId: order.copyWith(items: items)};
+    }
+  }
+
+  // Helper for kitchen to mark specific items if needed, but prompt says kitchen marks whole ticket ready.
+  // Keeping it generic for now.
+  void markSpecificItemsReady(int tableId, List<int> itemIndices) {
+    if (!state.containsKey(tableId)) return;
+    final order = state[tableId]!;
+    final items = List<OrderItem>.from(order.items);
+
+    for (int index in itemIndices) {
+      if (index >= 0 && index < items.length && items[index].status == OrderItemStatus.fired) {
+        items[index] = items[index].copyWith(
+          status: OrderItemStatus.ready,
+          readyAt: DateTime.now(),
+        );
+      }
+    }
+
+    state = {...state, tableId: order.copyWith(items: items)};
   }
 
   void closeOrder(int tableId) {
@@ -114,13 +171,13 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
 
   void transferAllItems(int fromTableId, int toTableId) {
     if (!state.containsKey(fromTableId)) return;
-    
+
     final sourceOrder = state[fromTableId]!;
     openOrder(toTableId);
     final targetOrder = state[toTableId]!;
-    
+
     final updatedTargetItems = [...targetOrder.items, ...sourceOrder.items];
-    
+
     state = {
       ...state,
       toTableId: targetOrder.copyWith(items: updatedTargetItems),
@@ -134,7 +191,7 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
 
   void confirmCustomerOrders(int tableId) {
     if (!state.containsKey(tableId)) return;
-    
+
     final order = state[tableId]!;
     final updatedItems = order.items.map((item) {
       if (item.isCustomerOrder) {

@@ -7,16 +7,14 @@ class AuthNotifier extends StateNotifier<User?> {
 
   AuthNotifier(this._ref) : super(null);
 
-  Future<void> login(String restaurantId, String username, String password) async {
+  // Updated to only accept username and password
+  Future<void> login(String username, String password) async {
     // Simulate network delay
     await Future.delayed(const Duration(milliseconds: 500));
 
-    if (restaurantId.trim().isEmpty || username.trim().isEmpty || password.trim().isEmpty) {
+    // Removed restaurantId validation
+    if (username.trim().isEmpty || password.trim().isEmpty) {
       throw Exception("Invalid credentials. All fields are required.");
-    }
-
-    if (int.tryParse(restaurantId.trim()) == null) {
-      throw Exception("Restaurant ID must be numeric.");
     }
 
     final user = _ref.read(userProvider.notifier).authenticate(username, password);

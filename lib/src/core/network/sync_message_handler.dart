@@ -42,6 +42,13 @@ class SyncMessageHandler {
         });
         break;
 
+      case 'menu_updated':
+        final menuData = payload as List;
+        container.read(menuProvider.notifier).setMenu(
+          menuData.map((m) => MenuItem.fromMap(m)).toList()
+        );
+        break;
+
       case 'table_updated':
         final tableId = payload['id'];
         final statusStr = payload['status'];
@@ -51,18 +58,13 @@ class SyncMessageHandler {
         break;
 
       case 'order_updated':
+      case 'item_ready':
+      case 'item_served':
         final tableId = payload['tableId'];
         final orderData = payload['order'];
         if (orderData != null) {
           container.read(orderProvider.notifier).setOrder(tableId, Order.fromMap(orderData));
         }
-        break;
-
-      case 'order_fired':
-        final tableId = payload['tableId'];
-        final courseName = payload['course'];
-        final course = Course.values.firstWhere((e) => e.name == courseName);
-        container.read(orderProvider.notifier).fireCourse(tableId, course);
         break;
 
       case 'customer_order_confirmed':
@@ -114,7 +116,6 @@ class SyncMessageHandler {
         container.read(orderProvider.notifier).addItemWithModifiers(
           tableId, 
           menuItem, 
-          Course.values.firstWhere((c) => c.name == payload['course']),
           choices: (payload['choices'] as List?)?.map((c) => ModifierChoice.fromMap(c)).toList() ?? [],
           notes: payload['notes'],
         );
@@ -126,14 +127,64 @@ class SyncMessageHandler {
         });
         break;
 
-      case 'order_fire_course':
+      case 'order_fire':
         final tableId = payload['tableId'];
-        final courseName = payload['course'];
-        final course = Course.values.firstWhere((e) => e.name == courseName);
-        container.read(orderProvider.notifier).fireCourse(tableId, course);
+        container.read(orderProvider.notifier).fireAllItems(tableId);
+        final updatedOrder = container.read(orderProvider)[tableId];
         broadcast({
-          'type': 'order_fired',
-          'payload': payload
+          'type': 'order_updated',
+          'payload': {'tableId': tableId, 'order': updatedOrder?.toMap()}
+        });
+        break;
+
+      case 'order_ready':
+        final tableId = payload['tableId'];
+        container.read(orderProvider.notifier).markAllReady(tableId);
+        final updatedOrder = container.read(orderProvider)[tableId];
+        broadcast({
+          'type': 'order_updated',
+          'payload': {'tableId': tableId, 'order': updatedOrder?.toMap()}
+        });
+        break;
+
+      case 'order_served':
+        final tableId = payload['tableId'];
+        container.read(orderProvider.notifier).markAllServed(tableId);
+        final updatedOrder = container.read(orderProvider)[tableId];
+        broadcast({
+          'type': 'order_updated',
+          'payload': {'tableId': tableId, 'order': updatedOrder?.toMap()}
+        });
+        break;
+
+      case 'item_ready':
+        final tableId = payload['tableId'];
+        final itemIndex = payload['itemIndex'];
+        container.read(orderProvider.notifier).markItemReady(tableId, itemIndex);
+        final updatedOrder = container.read(orderProvider)[tableId];
+        broadcast({
+          'type': 'item_ready',
+          'payload': {
+            'tableId': tableId,
+            'itemIndex': itemIndex,
+            'itemName': payload['itemName'],
+            'order': updatedOrder?.toMap()
+          }
+        });
+        break;
+
+      case 'item_served':
+        final tableId = payload['tableId'];
+        final itemIndex = payload['itemIndex'];
+        container.read(orderProvider.notifier).markItemServed(tableId, itemIndex);
+        final updatedOrder = container.read(orderProvider)[tableId];
+        broadcast({
+          'type': 'item_served',
+          'payload': {
+            'tableId': tableId,
+            'itemIndex': itemIndex,
+            'order': updatedOrder?.toMap()
+          }
         });
         break;
 
@@ -171,7 +222,6 @@ class SyncMessageHandler {
           container.read(orderProvider.notifier).addItemWithModifiers(
             tableId,
             menuItem,
-            Course.values.firstWhere((c) => c.name == (itemData['course'] ?? 'main')),
             choices: choices,
             notes: itemData['notes'],
             isCustomerOrder: true,

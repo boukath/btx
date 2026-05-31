@@ -176,19 +176,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seat => 'مقعد';
 
   @override
-  String get course => 'طبق';
-
-  @override
-  String get appetizer => 'مقبلات';
-
-  @override
-  String get main => 'طبق رئيسي';
-
-  @override
-  String get dessert => 'حلويات';
-
-  @override
-  String get drinks => 'مشروبات';
+  String get drinks => 'المشروبات';
 
   @override
   String get specialInstructions => 'تعليمات خاصة';
@@ -206,21 +194,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sendToKitchen => 'إرسال للمطبخ';
 
   @override
-  String get fireAppetizers => 'بدء المقبلات';
-
-  @override
-  String get fireMains => 'بدء الأطباق الرئيسية';
-
-  @override
-  String get fireDesserts => 'بدء الحلويات';
-
-  @override
   String get fired => 'بدأ';
-
-  @override
-  String courseFired(String course) {
-    return 'بدأ تحضير $course!';
-  }
 
   @override
   String get sendToCashier => 'إرسال للمحاسب';
@@ -279,14 +253,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get paymentSuccessful => 'تم الدفع بنجاح';
+  String get paymentSuccessful => 'تم الدفع بناح';
 
   @override
-  String get noChecksCreated => 'لم يتم إنشاء فواتير. قم بتقسيم الطلب أولاً.';
+  String get noChecksCreated =>
+      'No checks created. Go back and split the order first.';
 
   @override
   String get paymentProcessedMainOnly =>
-      'يمكن معالجة الدفع فقط على الجهاز الرئيسي';
+      'Payment can only be processed on Main POS';
 
   @override
   String get dashboardTitle => 'لوحة القيادة';
@@ -414,16 +389,107 @@ class AppLocalizationsAr extends AppLocalizations {
   String get addItem => 'إضافة صنف';
 
   @override
+  String get addMenuItem => 'Add Menu Item';
+
+  @override
+  String get editMenuItem => 'Edit Menu Item';
+
+  @override
+  String get quickAdd => 'إضافة سريعة';
+
+  @override
+  String get generateMenuQR => 'توليد رمز QR للمنيو';
+
+  @override
+  String get searchMenu => 'البحث في القائمة...';
+
+  @override
   String get editItem => 'تعديل الصنف';
+
+  @override
+  String get duplicateItem => 'تكرار الصنف';
+
+  @override
+  String get deleteItem => 'حذف الصنف';
+
+  @override
+  String get deleteItemConfirm => 'Delete this item?';
+
+  @override
+  String get toggleAvailability => 'تبديل التوفر';
 
   @override
   String get itemName => 'اسم الصنف';
 
   @override
+  String get dishName => 'Dish Name';
+
+  @override
   String get category => 'الفئة';
 
   @override
+  String get allCategories => 'All Categories';
+
+  @override
+  String get newCategory => 'فئة جديدة';
+
+  @override
   String get price => 'السعر';
+
+  @override
+  String get description => 'الوصف';
+
+  @override
+  String get photo => 'الصورة';
+
+  @override
+  String get takePhoto => 'التقاط صورة';
+
+  @override
+  String get chooseFromGallery => 'اختيار من المعرض';
+
+  @override
+  String get removePhoto => 'إزالة الصورة';
+
+  @override
+  String get dietaryTags => 'العلامات الغذائية';
+
+  @override
+  String get prepTime => 'وقت التحضير (دقيقة)';
+
+  @override
+  String get prepTimeMinutes => 'Prep Time (min)';
+
+  @override
+  String get spiceLevel => 'مستوى الحار';
+
+  @override
+  String get calories => 'السعرات الحرارية';
+
+  @override
+  String get caloriesKcal => 'Calories (kcal)';
+
+  @override
+  String get availability => 'متوفر';
+
+  @override
+  String get manageModifiers => 'إدارة الإضافات';
+
+  @override
+  String get noMenuItems =>
+      'لا توجد أصناف في القائمة بعد. اضغط على + لإضافة أول صنف.';
+
+  @override
+  String get menuQRTitle => 'رمز QR للمنيو';
+
+  @override
+  String get scanToView => 'امسح لمشاهدة المنيو';
+
+  @override
+  String get viewFullMenu => 'عرض القائمة كاملة';
+
+  @override
+  String get showMenu => 'عرض القائمة';
 
   @override
   String get modifierGroups => 'مجموعات الإضافات';
@@ -522,6 +588,44 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get demoMode => 'استخدام الوضع التجريبي';
+
+  @override
+  String get orderReady => 'الطلب جاهز';
+
+  @override
+  String itemReady(String item, String table) {
+    return 'الطبق جاهز: $item (طاولة $table)';
+  }
+
+  @override
+  String get markItemReady => 'جاهز';
+
+  @override
+  String get markItemServed => 'تم التقديم';
+
+  @override
+  String get allItemsServed => 'تم تقديم جميع الأطباق';
+
+  @override
+  String get markAsServed => 'تمييز كمقدم';
+
+  @override
+  String get allItemsFired => 'تم إرسال جميع الطلبات للمطبخ';
+
+  @override
+  String get waitingPreparation => 'في انتظار التحضير';
+
+  @override
+  String get readyToServe => 'جاهز للتقديم';
+
+  @override
+  String get markReady => 'تمييز كجاهز';
+
+  @override
+  String get kitchenTicket => 'طلب المطبخ';
+
+  @override
+  String get noActiveTickets => 'لا توجد طلبات نشطة';
 
   @override
   String get yes => 'نعم';
