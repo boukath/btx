@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:boitex_pos/src/features/floor_plan/presentation/screens/waiter_floor_plan_screen.dart';
-import 'package:boitex_pos/src/features/order/presentation/screens/waiter_my_orders_screen.dart';
+import 'package:boitex_pos/src/features/command_centre/presentation/screens/command_centre_screen.dart';
 import 'package:boitex_pos/src/features/kitchen/presentation/screens/waiter_kitchen_screen.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
 import 'package:boitex_pos/l10n/generated/app_localizations.dart';
@@ -20,8 +19,7 @@ class _WaiterShellState extends ConsumerState<WaiterShell> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = [
-    const WaiterFloorPlanScreen(),
-    const WaiterMyOrdersScreen(),
+    const CommandCentreScreen(),
     const WaiterKitchenScreen(),
   ];
 
@@ -29,8 +27,7 @@ class _WaiterShellState extends ConsumerState<WaiterShell> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final navItems = [
-      _NavItemData(Icons.table_bar_rounded, l10n.floorPlan),
-      _NavItemData(Icons.list_alt_rounded, l10n.myOrders),
+      _NavItemData(Icons.point_of_sale_rounded, 'Command Centre'),
       _NavItemData(Icons.soup_kitchen_rounded, l10n.kitchen),
     ];
 

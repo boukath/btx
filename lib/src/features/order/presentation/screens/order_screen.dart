@@ -9,6 +9,7 @@ import 'package:boitex_pos/src/features/menu/providers/menu_provider.dart';
 import 'package:boitex_pos/src/features/order/models/order.dart';
 import 'package:boitex_pos/src/features/order/providers/order_provider.dart';
 import 'package:boitex_pos/src/features/order/presentation/widgets/menu_item_card.dart';
+import 'package:boitex_pos/src/features/order/presentation/widgets/modifier_sheet.dart';
 import 'package:boitex_pos/src/features/payment/presentation/widgets/split_check_dialog.dart';
 import 'package:boitex_pos/src/features/payment/providers/payment_provider.dart';
 import 'package:boitex_pos/src/core/theme/app_theme.dart';
@@ -268,6 +269,15 @@ class _OrderScreenState extends ConsumerState<OrderScreen> {
       itemBuilder: (context, index) => MenuItemCard(
         tableId: widget.tableId,
         item: filteredItems[index],
+        onTap: (item) {
+          if (item.modifierGroups.isEmpty) {
+            SyncService.addItemToOrder(ref, widget.tableId, item);
+          } else {
+             ModifierSheet.show(context, item, (choices, notes) {
+               SyncService.addItemToOrder(ref, widget.tableId, item, choices: choices, notes: notes);
+             });
+          }
+        },
       ),
     );
   }

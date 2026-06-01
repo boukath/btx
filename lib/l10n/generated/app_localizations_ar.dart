@@ -81,6 +81,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paying => 'قيد الدفع';
 
   @override
+  String get noTableSelected => 'لم يتم اختيار طاولة';
+
+  @override
+  String get chooseTable => 'اختر طاولة';
+
+  @override
   String get searchTables => 'بحث عن طاولات أو ضيوف…';
 
   @override
@@ -188,6 +194,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noOrderYet => 'لا يوجد طلب بعد. أضف أصنافاً من القائمة.';
 
   @override
+  String get clearOrder => 'إفراغ الطلب';
+
+  @override
+  String get clearOrderConfirm => 'إفراغ الطلب بالكامل؟';
+
+  @override
   String get splitAndPay => 'تقسيم ودفع';
 
   @override
@@ -237,6 +249,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subtotal => 'المجموع الفرعي';
+
+  @override
+  String get discount => 'تخفيض';
 
   @override
   String get tip => 'إكرامية';
@@ -445,6 +460,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allCategories => 'جميع الفئات';
 
   @override
+  String get itemUnavailable => 'غير متوفر';
+
+  @override
   String get newCategory => 'فئة جديدة';
 
   @override
@@ -601,6 +619,9 @@ class AppLocalizationsAr extends AppLocalizations {
       '1. تأكد من سماح جدار حماية الجهاز الرئيسي بالمنفذ 8080.\n2. تأكد من اتصال الهاتف/التابلت بنفس الراوتر.\n3. استخدم IP الموضح على شاشة الجهاز الرئيسي.';
 
   @override
+  String get selectTableTitle => 'اختر طاولة';
+
+  @override
   String get demoMode => 'استخدام الوضع التجريبي';
 
   @override
@@ -622,6 +643,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get markReady => 'جاهز';
+
+  @override
+  String get serve => 'تقديم';
 
   @override
   String get chefAppBarTitle => 'المطبخ – بويتكس';

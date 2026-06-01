@@ -244,6 +244,18 @@ abstract class AppLocalizations {
   /// **'Paying'**
   String get paying;
 
+  /// No description provided for @noTableSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No table selected'**
+  String get noTableSelected;
+
+  /// No description provided for @chooseTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a table'**
+  String get chooseTable;
+
   /// No description provided for @searchTables.
   ///
   /// In en, this message translates to:
@@ -454,6 +466,18 @@ abstract class AppLocalizations {
   /// **'No order yet. Add items from the menu.'**
   String get noOrderYet;
 
+  /// No description provided for @clearOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Order'**
+  String get clearOrder;
+
+  /// No description provided for @clearOrderConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the entire order?'**
+  String get clearOrderConfirm;
+
   /// No description provided for @splitAndPay.
   ///
   /// In en, this message translates to:
@@ -555,6 +579,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Subtotal'**
   String get subtotal;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
 
   /// No description provided for @tip.
   ///
@@ -958,6 +988,12 @@ abstract class AppLocalizations {
   /// **'All Categories'**
   String get allCategories;
 
+  /// No description provided for @itemUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get itemUnavailable;
+
   /// No description provided for @newCategory.
   ///
   /// In en, this message translates to:
@@ -1258,6 +1294,12 @@ abstract class AppLocalizations {
   /// **'1. Ensure Main POS firewall allows port 8080.\n2. Verify that the phone/tablet Wi‑Fi is connected to the same router.\n3. Use the IP shown on the Main POS screen.'**
   String get connectionHelp;
 
+  /// No description provided for @selectTableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a Table'**
+  String get selectTableTitle;
+
   /// No description provided for @demoMode.
   ///
   /// In en, this message translates to:
@@ -1299,6 +1341,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready'**
   String get markReady;
+
+  /// No description provided for @serve.
+  ///
+  /// In en, this message translates to:
+  /// **'Serve'**
+  String get serve;
 
   /// No description provided for @chefAppBarTitle.
   ///

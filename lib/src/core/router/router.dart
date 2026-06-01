@@ -20,6 +20,8 @@ import 'package:boitex_pos/src/features/connection/presentation/screens/waiter_c
 import 'package:boitex_pos/src/features/main_shell/presentation/screens/waiter_shell.dart';
 import 'package:boitex_pos/src/features/order/presentation/screens/waiter_order_screen.dart';
 import 'package:boitex_pos/src/features/kitchen/presentation/screens/chef_kitchen_screen.dart';
+import 'package:boitex_pos/src/features/command_centre/presentation/screens/command_centre_screen.dart';
+import 'package:boitex_pos/src/features/command_centre/presentation/screens/table_selection_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authStateListener = ValueNotifier<User?>(null);
@@ -113,6 +115,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => fadeTransition(context, state, const WaiterConnectionScreen()),
       ),
       GoRoute(
+        path: '/commande-centre',
+        pageBuilder: (context, state) {
+          final tableIdStr = state.uri.queryParameters['tableId'];
+          final tableId = tableIdStr != null ? int.tryParse(tableIdStr) : null;
+          return fadeTransition(context, state, CommandCentreScreen(initialTableId: tableId));
+        },
+      ),
+      GoRoute(
+        path: '/table-selection',
+        pageBuilder: (context, state) => fadeTransition(context, state, const TableSelectionScreen()),
+      ),
+      GoRoute(
         path: '/main',
         pageBuilder: (context, state) => fadeTransition(context, state, const MainShell()),
       ),
@@ -130,7 +144,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/waiter-order/:tableId',
         pageBuilder: (context, state) {
-          final tableId = int.parse(state.pathParameters['tableId']!);
+          final tableIdStr = state.pathParameters['tableId'];
+          final tableId = (tableIdStr != null && tableIdStr != 'none') ? int.tryParse(tableIdStr) : null;
           return fadeTransition(context, state, WaiterOrderScreen(tableId: tableId));
         },
       ),

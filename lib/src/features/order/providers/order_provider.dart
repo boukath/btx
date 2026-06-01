@@ -163,6 +163,12 @@ class OrderNotifier extends StateNotifier<Map<int, Order>> {
     state = {...state, tableId: order.copyWith(items: items)};
   }
 
+  void clearOrder(int tableId) {
+    if (!state.containsKey(tableId)) return;
+    final order = state[tableId]!;
+    state = {...state, tableId: order.copyWith(items: [])};
+  }
+
   void closeOrder(int tableId) {
     final newState = Map<int, Order>.from(state);
     newState.remove(tableId);

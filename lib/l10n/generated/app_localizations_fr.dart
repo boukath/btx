@@ -81,6 +81,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get paying => 'En paiement';
 
   @override
+  String get noTableSelected => 'Aucune table sélectionnée';
+
+  @override
+  String get chooseTable => 'Choisir une table';
+
+  @override
   String get searchTables => 'Rechercher tables ou clients…';
 
   @override
@@ -188,6 +194,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get noOrderYet => 'Aucune commande. Ajoutez des articles du menu.';
 
   @override
+  String get clearOrder => 'Vider la commande';
+
+  @override
+  String get clearOrderConfirm => 'Vider toute la commande ?';
+
+  @override
   String get splitAndPay => 'Partager & Payer';
 
   @override
@@ -238,6 +250,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get subtotal => 'Sous-total';
+
+  @override
+  String get discount => 'Remise';
 
   @override
   String get tip => 'Pourboire';
@@ -448,6 +463,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get allCategories => 'Toutes catégories';
 
   @override
+  String get itemUnavailable => 'Indisponible';
+
+  @override
   String get newCategory => 'Nouvelle catégorie';
 
   @override
@@ -604,6 +622,9 @@ class AppLocalizationsFr extends AppLocalizations {
       '1. Autorisez le port 8080 sur le POS principal.\n2. Connectez les appareils au même Wi-Fi.\n3. Utilisez l\'IP affichée sur le POS principal.';
 
   @override
+  String get selectTableTitle => 'Sélectionner une table';
+
+  @override
   String get demoMode => 'Mode Démo';
 
   @override
@@ -625,6 +646,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get markReady => 'Prêt';
+
+  @override
+  String get serve => 'Servi';
 
   @override
   String get chefAppBarTitle => 'Cuisine – Boitex';

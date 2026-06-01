@@ -66,6 +66,10 @@ class TableNotifier extends StateNotifier<List<TableModel>> {
     state = state.map((t) => t.id == id ? t.copyWith(x: x, y: y) : t).toList();
   }
 
+  void updateTableSize(int id, double width, double height) {
+    state = state.map((t) => t.id == id ? t.copyWith(width: width, height: height) : t).toList();
+  }
+
   void updateStatus(int id, TableStatus newStatus, {String? guestName}) {
     state = state.map((table) {
       if (table.id != id) return table;

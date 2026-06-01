@@ -6,17 +6,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:boitex_pos/src/features/floor_plan/presentation/screens/floor_plan_screen.dart';
+import 'package:boitex_pos/src/features/command_centre/presentation/screens/command_centre_screen.dart';
+import 'package:boitex_pos/src/features/dashboard/presentation/screens/premium_dashboard.dart';
+import 'package:boitex_pos/src/features/payment/presentation/screens/payments_overview_screen.dart';
 import 'package:boitex_pos/src/features/kitchen/presentation/screens/kitchen_display.dart';
 import 'package:boitex_pos/src/features/settings/presentation/screens/settings_screen.dart';
 import 'package:boitex_pos/src/features/connection/providers/connection_provider.dart';
-import 'package:boitex_pos/src/features/dashboard/presentation/screens/premium_dashboard.dart';
-import 'package:boitex_pos/src/features/order/presentation/screens/orders_overview_screen.dart';
-import 'package:boitex_pos/src/features/payment/presentation/screens/payments_overview_screen.dart';
 import 'package:boitex_pos/src/features/notifications/presentation/widgets/notifications_panel.dart';
 import 'package:boitex_pos/src/features/floor_plan/providers/table_provider.dart';
 import 'package:boitex_pos/src/core/auth/auth_provider.dart';
 import 'package:boitex_pos/l10n/generated/app_localizations.dart';
+import 'package:boitex_pos/src/core/providers/sidebar_state_provider.dart';
+import 'package:boitex_pos/src/features/main_shell/presentation/widgets/sidebar_collapse_button.dart';
 
 // -----------------------------------------------------------------------------
 // PREMIUM ODOO-INSPIRED PALETTE & DESIGN TOKENS
@@ -50,7 +51,7 @@ class _MainShellState extends ConsumerState<MainShell> {
   List<Widget> _getScreens(PosMode mode) {
     if (mode == PosMode.client) {
       return [
-        const FloorPlanScreen(),
+        const CommandCentreScreen(),
         const KitchenDisplay(),
         const SettingsScreen(),
       ];
@@ -58,8 +59,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     // Main POS Mode - Replaced placeholder Dashboard with 4K Premium Dashboard View
     return [
       PremiumDashboard(onTabChange: _onTabSelected),
-      const FloorPlanScreen(),
-      const OrdersOverviewScreen(),
+      const CommandCentreScreen(),
       const PaymentsOverviewScreen(),
       const KitchenDisplay(),
       const SettingsScreen(),
@@ -76,8 +76,7 @@ class _MainShellState extends ConsumerState<MainShell> {
     }
     return [
       _NavItemData(Icons.dashboard_rounded, l10n.dashboard),
-      _NavItemData(Icons.table_bar_rounded, l10n.floorPlan),
-      _NavItemData(Icons.receipt_long_rounded, l10n.orders),
+      _NavItemData(Icons.point_of_sale_rounded, 'Command Centre'),
       _NavItemData(Icons.payments_rounded, l10n.payments),
       _NavItemData(Icons.soup_kitchen_rounded, l10n.kitchen),
       _NavItemData(Icons.settings_rounded, l10n.settings),
@@ -132,21 +131,56 @@ class _MainShellState extends ConsumerState<MainShell> {
   }
 
   Widget _buildTabletLayout(List<Widget> screens, List<_NavItemData> navItems) {
-    return Row(
+    final sidebarMode = ref.watch(sidebarStateProvider);
+
+    // Sidebar width per mode
+    final double sidebarWidth;
+    switch (sidebarMode) {
+      case SidebarMode.expanded:
+        sidebarWidth = 260;
+      case SidebarMode.mini:
+        sidebarWidth = 72;
+      case SidebarMode.hidden:
+        sidebarWidth = 0;
+    }
+
+    return Stack(
       children: [
-        _TabletSidebar(
-          items: navItems,
-          currentIndex: _currentIndex,
-          onTap: _onTabSelected,
+        Row(
+          children: [
+            // ── Animated sidebar ──────────────────────────────────────────
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
+              width: sidebarWidth,
+              child: sidebarMode == SidebarMode.hidden
+                  ? const SizedBox.shrink()
+                  : _TabletSidebar(
+                      items: navItems,
+                      currentIndex: _currentIndex,
+                      onTap: _onTabSelected,
+                      mode: sidebarMode,
+                    ),
+            ),
+            // ── Main content area ─────────────────────────────────────────
+            Expanded(
+              child: Column(
+                children: [
+                  const _PremiumHeader(isMobile: false),
+                  Expanded(child: _buildCrossfadeStack(screens)),
+                ],
+              ),
+            ),
+          ],
         ),
-        Expanded(
-          child: Column(
-            children: [
-              const _PremiumHeader(isMobile: false),
-              Expanded(child: _buildCrossfadeStack(screens)),
-            ],
+
+        // ── Floating restore button (visible only when sidebar is hidden) ─
+        if (sidebarMode == SidebarMode.hidden)
+          const Positioned(
+            top: 16,
+            left: 16,
+            child: SidebarRestoreButton(),
           ),
-        ),
       ],
     );
   }
@@ -496,14 +530,22 @@ class _TabletSidebar extends StatelessWidget {
   final List<_NavItemData> items;
   final int currentIndex;
   final Function(int) onTap;
+  final SidebarMode mode;
 
-  const _TabletSidebar({required this.items, required this.currentIndex, required this.onTap});
+  const _TabletSidebar({
+    required this.items,
+    required this.currentIndex,
+    required this.onTap,
+    required this.mode,
+  });
+
+  bool get _isMini => mode == SidebarMode.mini;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Container(
-      width: 260,
+      // Width is controlled by the parent AnimatedContainer
       decoration: BoxDecoration(
         color: _Palette.bgWhite,
         boxShadow: [
@@ -513,29 +555,90 @@ class _TabletSidebar extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 32),
-          // Sidebar Logo Area
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            alignment: Alignment.centerLeft,
-            child: Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(color: _Palette.primary, borderRadius: BorderRadius.circular(8)),
-                  child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 20),
+          // ── Sidebar Logo Area ─────────────────────────────────────────
+          if (_isMini)
+            // Mini mode: icon only, centred
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: _Palette.primary,
+                  borderRadius: BorderRadius.circular(8),
                 ),
-                const SizedBox(width: 12),
-                Text(l10n.appName.toUpperCase(), style: const TextStyle(color: _Palette.textSecondary, fontSize: 12, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
-              ],
+                child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 20),
+              ),
+            )
+          else
+            // Expanded mode: icon + label
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              alignment: Alignment.centerLeft,
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(6),
+                    decoration: BoxDecoration(color: _Palette.primary, borderRadius: BorderRadius.circular(8)),
+                    child: const Icon(Icons.grid_view_rounded, color: Colors.white, size: 20),
+                  ),
+                  const SizedBox(width: 12),
+                  Flexible(
+                    child: Text(
+                      l10n.appName.toUpperCase(),
+                      style: const TextStyle(
+                        color: _Palette.textSecondary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
           const SizedBox(height: 8),
+
+          // ── Navigation items ──────────────────────────────────────────
           Expanded(
             child: ListView.builder(
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final isSelected = currentIndex == index;
                 final item = items[index];
+
+                if (_isMini) {
+                  // Mini mode: centred icon, no label
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Tooltip(
+                      message: item.label,
+                      preferBelow: false,
+                      child: InkWell(
+                        onTap: () => onTap(index),
+                        customBorder: const CircleBorder(),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeOut,
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: isSelected
+                                ? _Palette.primary.withValues(alpha: 0.08)
+                                : Colors.transparent,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            item.icon,
+                            color: isSelected ? _Palette.primary : _Palette.textSecondary,
+                            size: 24,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                }
+
+                // Expanded mode: icon + label
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   child: InkWell(
@@ -553,12 +656,15 @@ class _TabletSidebar extends StatelessWidget {
                         children: [
                           Icon(item.icon, color: isSelected ? _Palette.primary : _Palette.textSecondary, size: 24),
                           const SizedBox(width: 16),
-                          Text(
-                            item.label,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                              color: isSelected ? _Palette.primary : _Palette.textPrimary,
+                          Flexible(
+                            child: Text(
+                              item.label,
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                                color: isSelected ? _Palette.primary : _Palette.textPrimary,
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           if (isSelected) ...[
@@ -572,6 +678,13 @@ class _TabletSidebar extends StatelessWidget {
                 );
               },
             ),
+          ),
+
+          // ── Collapse button at the bottom of the sidebar ──────────────
+          const Divider(height: 1, color: _Palette.cardBorder),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 8),
+            child: SidebarCollapseButton(),
           ),
         ],
       ),
